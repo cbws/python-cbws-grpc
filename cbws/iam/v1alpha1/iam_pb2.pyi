@@ -8,6 +8,7 @@ from google.api import field_behavior_pb2 as _field_behavior_pb2
 from google.api import resource_pb2 as _resource_pb2
 from google.protobuf import duration_pb2 as _duration_pb2
 from google.protobuf import empty_pb2 as _empty_pb2
+from google.protobuf import field_mask_pb2 as _field_mask_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
@@ -44,6 +45,14 @@ class CreateServiceAccountRequest(_message.Message):
     account_id: str
     service_account: _service_account_pb2.ServiceAccount
     def __init__(self, parent: _Optional[str] = ..., account_id: _Optional[str] = ..., service_account: _Optional[_Union[_service_account_pb2.ServiceAccount, _Mapping]] = ...) -> None: ...
+
+class UpdateServiceAccountRequest(_message.Message):
+    __slots__ = ("service_account", "update_mask")
+    SERVICE_ACCOUNT_FIELD_NUMBER: _ClassVar[int]
+    UPDATE_MASK_FIELD_NUMBER: _ClassVar[int]
+    service_account: _service_account_pb2.ServiceAccount
+    update_mask: _field_mask_pb2.FieldMask
+    def __init__(self, service_account: _Optional[_Union[_service_account_pb2.ServiceAccount, _Mapping]] = ..., update_mask: _Optional[_Union[_field_mask_pb2.FieldMask, _Mapping]] = ...) -> None: ...
 
 class DeleteServiceAccountRequest(_message.Message):
     __slots__ = ("name",)

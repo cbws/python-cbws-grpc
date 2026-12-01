@@ -38,6 +38,11 @@ class IAMServiceStub(object):
                 request_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.CreateServiceAccountRequest.SerializeToString,
                 response_deserializer=cbws_dot_iam_dot_v1alpha1_dot_service__account__pb2.ServiceAccount.FromString,
                 _registered_method=True)
+        self.UpdateServiceAccount = channel.unary_unary(
+                '/cbws.iam.v1alpha1.IAMService/UpdateServiceAccount',
+                request_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.UpdateServiceAccountRequest.SerializeToString,
+                response_deserializer=cbws_dot_iam_dot_v1alpha1_dot_service__account__pb2.ServiceAccount.FromString,
+                _registered_method=True)
         self.DeleteServiceAccount = channel.unary_unary(
                 '/cbws.iam.v1alpha1.IAMService/DeleteServiceAccount',
                 request_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.DeleteServiceAccountRequest.SerializeToString,
@@ -120,6 +125,15 @@ class IAMServiceServicer(object):
 
         The new account gets a system-managed key straight away, so it can
         sign and get access tokens without a user-managed key.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateServiceAccount(self, request, context):
+        """Updates a service account's display name and description, and returns
+        the account. Requires `iam.cbws.xyz/ServiceAccount/update` on the
+        service account.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -261,6 +275,11 @@ def add_IAMServiceServicer_to_server(servicer, server):
                     request_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.CreateServiceAccountRequest.FromString,
                     response_serializer=cbws_dot_iam_dot_v1alpha1_dot_service__account__pb2.ServiceAccount.SerializeToString,
             ),
+            'UpdateServiceAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateServiceAccount,
+                    request_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.UpdateServiceAccountRequest.FromString,
+                    response_serializer=cbws_dot_iam_dot_v1alpha1_dot_service__account__pb2.ServiceAccount.SerializeToString,
+            ),
             'DeleteServiceAccount': grpc.unary_unary_rpc_method_handler(
                     servicer.DeleteServiceAccount,
                     request_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.DeleteServiceAccountRequest.FromString,
@@ -397,6 +416,33 @@ class IAMService(object):
             target,
             '/cbws.iam.v1alpha1.IAMService/CreateServiceAccount',
             cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.CreateServiceAccountRequest.SerializeToString,
+            cbws_dot_iam_dot_v1alpha1_dot_service__account__pb2.ServiceAccount.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateServiceAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.iam.v1alpha1.IAMService/UpdateServiceAccount',
+            cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.UpdateServiceAccountRequest.SerializeToString,
             cbws_dot_iam_dot_v1alpha1_dot_service__account__pb2.ServiceAccount.FromString,
             options,
             channel_credentials,
