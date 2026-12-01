@@ -22,9 +22,12 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n.cbws/sts/v1alpha1/workload_identity_pool.proto\x12\x11\x63\x62ws.sts.v1alpha1B\x98\x01\n\x15\x63om.cbws.sts.v1alpha1B\x19WorkloadIdentityPoolProtoP\x01\xa2\x02\x03\x43SX\xaa\x02\x11\x43\x62ws.Sts.V1alpha1\xca\x02\x11\x43\x62ws\\Sts\\V1alpha1\xe2\x02\x1d\x43\x62ws\\Sts\\V1alpha1\\GPBMetadata\xea\x02\x13\x43\x62ws::Sts::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n.cbws/sts/v1alpha1/workload_identity_pool.proto\x12\x11\x63\x62ws.sts.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xce\x04\n\x14WorkloadIdentityPool\x12\x18\n\x04name\x18\x01 \x01(\tB\x04\xe2\x41\x01\x08R\x04name\x12\'\n\x0c\x64isplay_name\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x0b\x64isplayName\x12I\n\x05state\x18\x03 \x01(\x0e\x32-.cbws.sts.v1alpha1.WorkloadIdentityPool.StateB\x04\xe2\x41\x01\x03R\x05state\x12\x41\n\x0b\x63reate_time\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12\x41\n\x0bupdate_time\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\nupdateTime\x12\x41\n\x0b\x64\x65lete_time\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ndeleteTime\"C\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x10\n\x0cSTATE_ACTIVE\x10\x01\x12\x11\n\rSTATE_DELETED\x10\x02:\x99\x01\xea\x41\x95\x01\n#sts.cbws.cloud/WorkloadIdentityPool\x12\x41projects/{project}/workloadIdentityPools/{workload_identity_pool}*\x15workloadIdentityPools2\x14workloadIdentityPool\"\xd8\x06\n\x18WorkloadIdentityProvider\x12\x18\n\x04name\x18\x01 \x01(\tB\x04\xe2\x41\x01\x08R\x04name\x12#\n\nissuer_uri\x18\x02 \x01(\tB\x04\xe2\x41\x01\x02R\tissuerUri\x12\x31\n\x11\x61llowed_audiences\x18\x03 \x03(\tB\x04\xe2\x41\x01\x01R\x10\x61llowedAudiences\x12V\n\x11\x61ttribute_mapping\x18\x04 \x01(\x0b\x32#.cbws.sts.v1alpha1.AttributeMappingB\x04\xe2\x41\x01\x02R\x10\x61ttributeMapping\x12\x35\n\x13\x61ttribute_condition\x18\x05 \x01(\tB\x04\xe2\x41\x01\x01R\x12\x61ttributeCondition\x12!\n\tjwks_json\x18\x06 \x01(\tB\x04\xe2\x41\x01\x01R\x08jwksJson\x12M\n\x05state\x18\x07 \x01(\x0e\x32\x31.cbws.sts.v1alpha1.WorkloadIdentityProvider.StateB\x04\xe2\x41\x01\x03R\x05state\x12\x41\n\x0b\x63reate_time\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12\x41\n\x0bupdate_time\x18\t \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\nupdateTime\x12\x41\n\x0b\x64\x65lete_time\x18\n \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ndeleteTime\"C\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x10\n\x0cSTATE_ACTIVE\x10\x01\x12\x11\n\rSTATE_DELETED\x10\x02:\xba\x01\xea\x41\xb6\x01\n\'sts.cbws.cloud/WorkloadIdentityProvider\x12Vprojects/{project}/workloadIdentityPools/{workload_identity_pool}/providers/{provider}*\x19workloadIdentityProviders2\x18workloadIdentityProvider\"\x93\x02\n\x10\x41ttributeMapping\x12\x1e\n\x07subject\x18\x01 \x01(\tB\x04\xe2\x41\x01\x02R\x07subject\x12\'\n\x0c\x64isplay_name\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x0b\x64isplayName\x12\x1c\n\x06groups\x18\x03 \x01(\tB\x04\xe2\x41\x01\x01R\x06groups\x12Y\n\nattributes\x18\x04 \x03(\x0b\x32\x33.cbws.sts.v1alpha1.AttributeMapping.AttributesEntryB\x04\xe2\x41\x01\x01R\nattributes\x1a=\n\x0f\x41ttributesEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x02\x38\x01\x42\x98\x01\n\x15\x63om.cbws.sts.v1alpha1B\x19WorkloadIdentityPoolProtoP\x01\xa2\x02\x03\x43SX\xaa\x02\x11\x43\x62ws.Sts.V1alpha1\xca\x02\x11\x43\x62ws\\Sts\\V1alpha1\xe2\x02\x1d\x43\x62ws\\Sts\\V1alpha1\\GPBMetadata\xea\x02\x13\x43\x62ws::Sts::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +35,62 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.sts.v1alpha1.workload_
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\025com.cbws.sts.v1alpha1B\031WorkloadIdentityPoolProtoP\001\242\002\003CSX\252\002\021Cbws.Sts.V1alpha1\312\002\021Cbws\\Sts\\V1alpha1\342\002\035Cbws\\Sts\\V1alpha1\\GPBMetadata\352\002\023Cbws::Sts::V1alpha1'
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['name']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['name']._serialized_options = b'\342A\001\010'
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['display_name']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['display_name']._serialized_options = b'\342A\001\001'
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['state']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['state']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['create_time']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['update_time']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['update_time']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['delete_time']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL'].fields_by_name['delete_time']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPOOL']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOL']._serialized_options = b'\352A\225\001\n#sts.cbws.cloud/WorkloadIdentityPool\022Aprojects/{project}/workloadIdentityPools/{workload_identity_pool}*\025workloadIdentityPools2\024workloadIdentityPool'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['name']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['name']._serialized_options = b'\342A\001\010'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['issuer_uri']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['issuer_uri']._serialized_options = b'\342A\001\002'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['allowed_audiences']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['allowed_audiences']._serialized_options = b'\342A\001\001'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['attribute_mapping']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['attribute_mapping']._serialized_options = b'\342A\001\002'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['attribute_condition']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['attribute_condition']._serialized_options = b'\342A\001\001'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['jwks_json']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['jwks_json']._serialized_options = b'\342A\001\001'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['state']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['state']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['create_time']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['update_time']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['update_time']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['delete_time']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER'].fields_by_name['delete_time']._serialized_options = b'\342A\001\003'
+  _globals['_WORKLOADIDENTITYPROVIDER']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPROVIDER']._serialized_options = b'\352A\266\001\n\'sts.cbws.cloud/WorkloadIdentityProvider\022Vprojects/{project}/workloadIdentityPools/{workload_identity_pool}/providers/{provider}*\031workloadIdentityProviders2\030workloadIdentityProvider'
+  _globals['_ATTRIBUTEMAPPING_ATTRIBUTESENTRY']._loaded_options = None
+  _globals['_ATTRIBUTEMAPPING_ATTRIBUTESENTRY']._serialized_options = b'8\001'
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['subject']._loaded_options = None
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['subject']._serialized_options = b'\342A\001\002'
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['display_name']._loaded_options = None
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['display_name']._serialized_options = b'\342A\001\001'
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['groups']._loaded_options = None
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['groups']._serialized_options = b'\342A\001\001'
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['attributes']._loaded_options = None
+  _globals['_ATTRIBUTEMAPPING'].fields_by_name['attributes']._serialized_options = b'\342A\001\001'
+  _globals['_WORKLOADIDENTITYPOOL']._serialized_start=163
+  _globals['_WORKLOADIDENTITYPOOL']._serialized_end=753
+  _globals['_WORKLOADIDENTITYPOOL_STATE']._serialized_start=530
+  _globals['_WORKLOADIDENTITYPOOL_STATE']._serialized_end=597
+  _globals['_WORKLOADIDENTITYPROVIDER']._serialized_start=756
+  _globals['_WORKLOADIDENTITYPROVIDER']._serialized_end=1612
+  _globals['_WORKLOADIDENTITYPROVIDER_STATE']._serialized_start=530
+  _globals['_WORKLOADIDENTITYPROVIDER_STATE']._serialized_end=597
+  _globals['_ATTRIBUTEMAPPING']._serialized_start=1615
+  _globals['_ATTRIBUTEMAPPING']._serialized_end=1890
+  _globals['_ATTRIBUTEMAPPING_ATTRIBUTESENTRY']._serialized_start=1829
+  _globals['_ATTRIBUTEMAPPING_ATTRIBUTESENTRY']._serialized_end=1890
 # @@protoc_insertion_point(module_scope)

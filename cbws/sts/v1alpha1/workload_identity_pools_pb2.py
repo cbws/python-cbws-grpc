@@ -22,9 +22,15 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from cbws.sts.v1alpha1 import workload_identity_pool_pb2 as cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2
+from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
+from google.api import client_pb2 as google_dot_api_dot_client__pb2
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.protobuf import field_mask_pb2 as google_dot_protobuf_dot_field__mask__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n/cbws/sts/v1alpha1/workload_identity_pools.proto\x12\x11\x63\x62ws.sts.v1alpha1B\x99\x01\n\x15\x63om.cbws.sts.v1alpha1B\x1aWorkloadIdentityPoolsProtoP\x01\xa2\x02\x03\x43SX\xaa\x02\x11\x43\x62ws.Sts.V1alpha1\xca\x02\x11\x43\x62ws\\Sts\\V1alpha1\xe2\x02\x1d\x43\x62ws\\Sts\\V1alpha1\\GPBMetadata\xea\x02\x13\x43\x62ws::Sts::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n/cbws/sts/v1alpha1/workload_identity_pools.proto\x12\x11\x63\x62ws.sts.v1alpha1\x1a.cbws/sts/v1alpha1/workload_identity_pool.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\"\xcf\x01\n ListWorkloadIdentityPoolsRequest\x12:\n\x06parent\x18\x01 \x01(\tB\"\xe2\x41\x01\x02\xfa\x41\x1b\n\x19projects.cbws.xyz/ProjectR\x06parent\x12!\n\tpage_size\x18\x02 \x01(\x05\x42\x04\xe2\x41\x01\x01R\x08pageSize\x12#\n\npage_token\x18\x03 \x01(\tB\x04\xe2\x41\x01\x01R\tpageToken\x12\'\n\x0cshow_deleted\x18\x04 \x01(\x08\x42\x04\xe2\x41\x01\x01R\x0bshowDeleted\"\xac\x01\n!ListWorkloadIdentityPoolsResponse\x12_\n\x17workload_identity_pools\x18\x01 \x03(\x0b\x32\'.cbws.sts.v1alpha1.WorkloadIdentityPoolR\x15workloadIdentityPools\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"b\n\x1eGetWorkloadIdentityPoolRequest\x12@\n\x04name\x18\x01 \x01(\tB,\xe2\x41\x01\x02\xfa\x41%\n#sts.cbws.cloud/WorkloadIdentityPoolR\x04name\"\x85\x02\n!CreateWorkloadIdentityPoolRequest\x12:\n\x06parent\x18\x01 \x01(\tB\"\xe2\x41\x01\x02\xfa\x41\x1b\n\x19projects.cbws.xyz/ProjectR\x06parent\x12\x63\n\x16workload_identity_pool\x18\x02 \x01(\x0b\x32\'.cbws.sts.v1alpha1.WorkloadIdentityPoolB\x04\xe2\x41\x01\x02R\x14workloadIdentityPool\x12?\n\x19workload_identity_pool_id\x18\x03 \x01(\tB\x04\xe2\x41\x01\x02R\x16workloadIdentityPoolId\"\xcb\x01\n!UpdateWorkloadIdentityPoolRequest\x12\x63\n\x16workload_identity_pool\x18\x01 \x01(\x0b\x32\'.cbws.sts.v1alpha1.WorkloadIdentityPoolB\x04\xe2\x41\x01\x02R\x14workloadIdentityPool\x12\x41\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x04\xe2\x41\x01\x02R\nupdateMask\"e\n!DeleteWorkloadIdentityPoolRequest\x12@\n\x04name\x18\x01 \x01(\tB,\xe2\x41\x01\x02\xfa\x41%\n#sts.cbws.cloud/WorkloadIdentityPoolR\x04name\"g\n#UndeleteWorkloadIdentityPoolRequest\x12@\n\x04name\x18\x01 \x01(\tB,\xe2\x41\x01\x02\xfa\x41%\n#sts.cbws.cloud/WorkloadIdentityPoolR\x04name\"\xdd\x01\n$ListWorkloadIdentityProvidersRequest\x12\x44\n\x06parent\x18\x01 \x01(\tB,\xe2\x41\x01\x02\xfa\x41%\n#sts.cbws.cloud/WorkloadIdentityPoolR\x06parent\x12!\n\tpage_size\x18\x02 \x01(\x05\x42\x04\xe2\x41\x01\x01R\x08pageSize\x12#\n\npage_token\x18\x03 \x01(\tB\x04\xe2\x41\x01\x01R\tpageToken\x12\'\n\x0cshow_deleted\x18\x04 \x01(\x08\x42\x04\xe2\x41\x01\x01R\x0bshowDeleted\"\xbc\x01\n%ListWorkloadIdentityProvidersResponse\x12k\n\x1bworkload_identity_providers\x18\x01 \x03(\x0b\x32+.cbws.sts.v1alpha1.WorkloadIdentityProviderR\x19workloadIdentityProviders\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"j\n\"GetWorkloadIdentityProviderRequest\x12\x44\n\x04name\x18\x01 \x01(\tB0\xe2\x41\x01\x02\xfa\x41)\n\'sts.cbws.cloud/WorkloadIdentityProviderR\x04name\"\xa7\x02\n%CreateWorkloadIdentityProviderRequest\x12\x44\n\x06parent\x18\x01 \x01(\tB,\xe2\x41\x01\x02\xfa\x41%\n#sts.cbws.cloud/WorkloadIdentityPoolR\x06parent\x12o\n\x1aworkload_identity_provider\x18\x02 \x01(\x0b\x32+.cbws.sts.v1alpha1.WorkloadIdentityProviderB\x04\xe2\x41\x01\x02R\x18workloadIdentityProvider\x12G\n\x1dworkload_identity_provider_id\x18\x03 \x01(\tB\x04\xe2\x41\x01\x02R\x1aworkloadIdentityProviderId\"\xdb\x01\n%UpdateWorkloadIdentityProviderRequest\x12o\n\x1aworkload_identity_provider\x18\x01 \x01(\x0b\x32+.cbws.sts.v1alpha1.WorkloadIdentityProviderB\x04\xe2\x41\x01\x02R\x18workloadIdentityProvider\x12\x41\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x04\xe2\x41\x01\x02R\nupdateMask\"m\n%DeleteWorkloadIdentityProviderRequest\x12\x44\n\x04name\x18\x01 \x01(\tB0\xe2\x41\x01\x02\xfa\x41)\n\'sts.cbws.cloud/WorkloadIdentityProviderR\x04name\"o\n\'UndeleteWorkloadIdentityProviderRequest\x12\x44\n\x04name\x18\x01 \x01(\tB0\xe2\x41\x01\x02\xfa\x41)\n\'sts.cbws.cloud/WorkloadIdentityProviderR\x04name2\xd2\x16\n\x1bWorkloadIdentityPoolService\x12\xcc\x01\n\x19ListWorkloadIdentityPools\x12\x33.cbws.sts.v1alpha1.ListWorkloadIdentityPoolsRequest\x1a\x34.cbws.sts.v1alpha1.ListWorkloadIdentityPoolsResponse\"D\xda\x41\x06parent\x82\xd3\xe4\x93\x02\x35\x12\x33/v1alpha1/{parent=projects/*}/workloadIdentityPools\x12\xb9\x01\n\x17GetWorkloadIdentityPool\x12\x31.cbws.sts.v1alpha1.GetWorkloadIdentityPoolRequest\x1a\'.cbws.sts.v1alpha1.WorkloadIdentityPool\"B\xda\x41\x04name\x82\xd3\xe4\x93\x02\x35\x12\x33/v1alpha1/{name=projects/*/workloadIdentityPools/*}\x12\x8b\x02\n\x1a\x43reateWorkloadIdentityPool\x12\x34.cbws.sts.v1alpha1.CreateWorkloadIdentityPoolRequest\x1a\'.cbws.sts.v1alpha1.WorkloadIdentityPool\"\x8d\x01\xda\x41\x37parent,workload_identity_pool,workload_identity_pool_id\x82\xd3\xe4\x93\x02M\"3/v1alpha1/{parent=projects/*}/workloadIdentityPools:\x16workload_identity_pool\x12\x8d\x02\n\x1aUpdateWorkloadIdentityPool\x12\x34.cbws.sts.v1alpha1.UpdateWorkloadIdentityPoolRequest\x1a\'.cbws.sts.v1alpha1.WorkloadIdentityPool\"\x8f\x01\xda\x41\"workload_identity_pool,update_mask\x82\xd3\xe4\x93\x02\x64\x32J/v1alpha1/{workload_identity_pool.name=projects/*/workloadIdentityPools/*}:\x16workload_identity_pool\x12\xbf\x01\n\x1a\x44\x65leteWorkloadIdentityPool\x12\x34.cbws.sts.v1alpha1.DeleteWorkloadIdentityPoolRequest\x1a\'.cbws.sts.v1alpha1.WorkloadIdentityPool\"B\xda\x41\x04name\x82\xd3\xe4\x93\x02\x35*3/v1alpha1/{name=projects/*/workloadIdentityPools/*}\x12\xcf\x01\n\x1cUndeleteWorkloadIdentityPool\x12\x36.cbws.sts.v1alpha1.UndeleteWorkloadIdentityPoolRequest\x1a\'.cbws.sts.v1alpha1.WorkloadIdentityPool\"N\xda\x41\x04name\x82\xd3\xe4\x93\x02\x41\"</v1alpha1/{name=projects/*/workloadIdentityPools/*}:undelete:\x01*\x12\xe4\x01\n\x1dListWorkloadIdentityProviders\x12\x37.cbws.sts.v1alpha1.ListWorkloadIdentityProvidersRequest\x1a\x38.cbws.sts.v1alpha1.ListWorkloadIdentityProvidersResponse\"P\xda\x41\x06parent\x82\xd3\xe4\x93\x02\x41\x12?/v1alpha1/{parent=projects/*/workloadIdentityPools/*}/providers\x12\xd1\x01\n\x1bGetWorkloadIdentityProvider\x12\x35.cbws.sts.v1alpha1.GetWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"N\xda\x41\x04name\x82\xd3\xe4\x93\x02\x41\x12?/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}\x12\xaf\x02\n\x1e\x43reateWorkloadIdentityProvider\x12\x38.cbws.sts.v1alpha1.CreateWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"\xa5\x01\xda\x41?parent,workload_identity_provider,workload_identity_provider_id\x82\xd3\xe4\x93\x02]\"?/v1alpha1/{parent=projects/*/workloadIdentityPools/*}/providers:\x1aworkload_identity_provider\x12\xb1\x02\n\x1eUpdateWorkloadIdentityProvider\x12\x38.cbws.sts.v1alpha1.UpdateWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"\xa7\x01\xda\x41&workload_identity_provider,update_mask\x82\xd3\xe4\x93\x02x2Z/v1alpha1/{workload_identity_provider.name=projects/*/workloadIdentityPools/*/providers/*}:\x1aworkload_identity_provider\x12\xd7\x01\n\x1e\x44\x65leteWorkloadIdentityProvider\x12\x38.cbws.sts.v1alpha1.DeleteWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"N\xda\x41\x04name\x82\xd3\xe4\x93\x02\x41*?/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}\x12\xe7\x01\n UndeleteWorkloadIdentityProvider\x12:.cbws.sts.v1alpha1.UndeleteWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"Z\xda\x41\x04name\x82\xd3\xe4\x93\x02M\"H/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}:undelete:\x01*\x1a\x11\xca\x41\x0ests.cbws.cloudB\x99\x01\n\x15\x63om.cbws.sts.v1alpha1B\x1aWorkloadIdentityPoolsProtoP\x01\xa2\x02\x03\x43SX\xaa\x02\x11\x43\x62ws.Sts.V1alpha1\xca\x02\x11\x43\x62ws\\Sts\\V1alpha1\xe2\x02\x1d\x43\x62ws\\Sts\\V1alpha1\\GPBMetadata\xea\x02\x13\x43\x62ws::Sts::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +38,108 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.sts.v1alpha1.workload_
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\025com.cbws.sts.v1alpha1B\032WorkloadIdentityPoolsProtoP\001\242\002\003CSX\252\002\021Cbws.Sts.V1alpha1\312\002\021Cbws\\Sts\\V1alpha1\342\002\035Cbws\\Sts\\V1alpha1\\GPBMetadata\352\002\023Cbws::Sts::V1alpha1'
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002\372A\033\n\031projects.cbws.xyz/Project'
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['page_size']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['page_size']._serialized_options = b'\342A\001\001'
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['page_token']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['page_token']._serialized_options = b'\342A\001\001'
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['show_deleted']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST'].fields_by_name['show_deleted']._serialized_options = b'\342A\001\001'
+  _globals['_GETWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_GETWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A%\n#sts.cbws.cloud/WorkloadIdentityPool'
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002\372A\033\n\031projects.cbws.xyz/Project'
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['workload_identity_pool']._loaded_options = None
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['workload_identity_pool']._serialized_options = b'\342A\001\002'
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['workload_identity_pool_id']._loaded_options = None
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['workload_identity_pool_id']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['workload_identity_pool']._loaded_options = None
+  _globals['_UPDATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['workload_identity_pool']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['update_mask']._loaded_options = None
+  _globals['_UPDATEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['update_mask']._serialized_options = b'\342A\001\002'
+  _globals['_DELETEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_DELETEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A%\n#sts.cbws.cloud/WorkloadIdentityPool'
+  _globals['_UNDELETEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_UNDELETEWORKLOADIDENTITYPOOLREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A%\n#sts.cbws.cloud/WorkloadIdentityPool'
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002\372A%\n#sts.cbws.cloud/WorkloadIdentityPool'
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['page_size']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['page_size']._serialized_options = b'\342A\001\001'
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['page_token']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['page_token']._serialized_options = b'\342A\001\001'
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['show_deleted']._loaded_options = None
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST'].fields_by_name['show_deleted']._serialized_options = b'\342A\001\001'
+  _globals['_GETWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_GETWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A)\n\'sts.cbws.cloud/WorkloadIdentityProvider'
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002\372A%\n#sts.cbws.cloud/WorkloadIdentityPool'
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['workload_identity_provider']._loaded_options = None
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['workload_identity_provider']._serialized_options = b'\342A\001\002'
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['workload_identity_provider_id']._loaded_options = None
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['workload_identity_provider_id']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['workload_identity_provider']._loaded_options = None
+  _globals['_UPDATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['workload_identity_provider']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['update_mask']._loaded_options = None
+  _globals['_UPDATEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['update_mask']._serialized_options = b'\342A\001\002'
+  _globals['_DELETEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_DELETEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A)\n\'sts.cbws.cloud/WorkloadIdentityProvider'
+  _globals['_UNDELETEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_UNDELETEWORKLOADIDENTITYPROVIDERREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A)\n\'sts.cbws.cloud/WorkloadIdentityProvider'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE']._serialized_options = b'\312A\016sts.cbws.cloud'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['ListWorkloadIdentityPools']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['ListWorkloadIdentityPools']._serialized_options = b'\332A\006parent\202\323\344\223\0025\0223/v1alpha1/{parent=projects/*}/workloadIdentityPools'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['GetWorkloadIdentityPool']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['GetWorkloadIdentityPool']._serialized_options = b'\332A\004name\202\323\344\223\0025\0223/v1alpha1/{name=projects/*/workloadIdentityPools/*}'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['CreateWorkloadIdentityPool']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['CreateWorkloadIdentityPool']._serialized_options = b'\332A7parent,workload_identity_pool,workload_identity_pool_id\202\323\344\223\002M\"3/v1alpha1/{parent=projects/*}/workloadIdentityPools:\026workload_identity_pool'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UpdateWorkloadIdentityPool']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UpdateWorkloadIdentityPool']._serialized_options = b'\332A\"workload_identity_pool,update_mask\202\323\344\223\002d2J/v1alpha1/{workload_identity_pool.name=projects/*/workloadIdentityPools/*}:\026workload_identity_pool'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['DeleteWorkloadIdentityPool']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['DeleteWorkloadIdentityPool']._serialized_options = b'\332A\004name\202\323\344\223\0025*3/v1alpha1/{name=projects/*/workloadIdentityPools/*}'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UndeleteWorkloadIdentityPool']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UndeleteWorkloadIdentityPool']._serialized_options = b'\332A\004name\202\323\344\223\002A\"</v1alpha1/{name=projects/*/workloadIdentityPools/*}:undelete:\001*'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['ListWorkloadIdentityProviders']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['ListWorkloadIdentityProviders']._serialized_options = b'\332A\006parent\202\323\344\223\002A\022?/v1alpha1/{parent=projects/*/workloadIdentityPools/*}/providers'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['GetWorkloadIdentityProvider']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['GetWorkloadIdentityProvider']._serialized_options = b'\332A\004name\202\323\344\223\002A\022?/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['CreateWorkloadIdentityProvider']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['CreateWorkloadIdentityProvider']._serialized_options = b'\332A?parent,workload_identity_provider,workload_identity_provider_id\202\323\344\223\002]\"?/v1alpha1/{parent=projects/*/workloadIdentityPools/*}/providers:\032workload_identity_provider'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UpdateWorkloadIdentityProvider']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UpdateWorkloadIdentityProvider']._serialized_options = b'\332A&workload_identity_provider,update_mask\202\323\344\223\002x2Z/v1alpha1/{workload_identity_provider.name=projects/*/workloadIdentityPools/*/providers/*}:\032workload_identity_provider'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['DeleteWorkloadIdentityProvider']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['DeleteWorkloadIdentityProvider']._serialized_options = b'\332A\004name\202\323\344\223\002A*?/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}'
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UndeleteWorkloadIdentityProvider']._loaded_options = None
+  _globals['_WORKLOADIDENTITYPOOLSERVICE'].methods_by_name['UndeleteWorkloadIdentityProvider']._serialized_options = b'\332A\004name\202\323\344\223\002M\"H/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}:undelete:\001*'
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST']._serialized_start=268
+  _globals['_LISTWORKLOADIDENTITYPOOLSREQUEST']._serialized_end=475
+  _globals['_LISTWORKLOADIDENTITYPOOLSRESPONSE']._serialized_start=478
+  _globals['_LISTWORKLOADIDENTITYPOOLSRESPONSE']._serialized_end=650
+  _globals['_GETWORKLOADIDENTITYPOOLREQUEST']._serialized_start=652
+  _globals['_GETWORKLOADIDENTITYPOOLREQUEST']._serialized_end=750
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST']._serialized_start=753
+  _globals['_CREATEWORKLOADIDENTITYPOOLREQUEST']._serialized_end=1014
+  _globals['_UPDATEWORKLOADIDENTITYPOOLREQUEST']._serialized_start=1017
+  _globals['_UPDATEWORKLOADIDENTITYPOOLREQUEST']._serialized_end=1220
+  _globals['_DELETEWORKLOADIDENTITYPOOLREQUEST']._serialized_start=1222
+  _globals['_DELETEWORKLOADIDENTITYPOOLREQUEST']._serialized_end=1323
+  _globals['_UNDELETEWORKLOADIDENTITYPOOLREQUEST']._serialized_start=1325
+  _globals['_UNDELETEWORKLOADIDENTITYPOOLREQUEST']._serialized_end=1428
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST']._serialized_start=1431
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSREQUEST']._serialized_end=1652
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSRESPONSE']._serialized_start=1655
+  _globals['_LISTWORKLOADIDENTITYPROVIDERSRESPONSE']._serialized_end=1843
+  _globals['_GETWORKLOADIDENTITYPROVIDERREQUEST']._serialized_start=1845
+  _globals['_GETWORKLOADIDENTITYPROVIDERREQUEST']._serialized_end=1951
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_start=1954
+  _globals['_CREATEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_end=2249
+  _globals['_UPDATEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_start=2252
+  _globals['_UPDATEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_end=2471
+  _globals['_DELETEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_start=2473
+  _globals['_DELETEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_end=2582
+  _globals['_UNDELETEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_start=2584
+  _globals['_UNDELETEWORKLOADIDENTITYPROVIDERREQUEST']._serialized_end=2695
+  _globals['_WORKLOADIDENTITYPOOLSERVICE']._serialized_start=2698
+  _globals['_WORKLOADIDENTITYPOOLSERVICE']._serialized_end=5596
 # @@protoc_insertion_point(module_scope)

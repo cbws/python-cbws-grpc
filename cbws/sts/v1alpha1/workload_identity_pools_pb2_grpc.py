@@ -2,3 +2,636 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from cbws.sts.v1alpha1 import workload_identity_pool_pb2 as cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2
+from cbws.sts.v1alpha1 import workload_identity_pools_pb2 as cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2
+
+
+class WorkloadIdentityPoolServiceStub(object):
+    """Manages workload identity pools and the providers they trust.
+
+    A workload identity pool lets workloads outside CBWS, such as CI jobs or
+    pods in a Kubernetes cluster, act as a service account without a key file.
+    A provider names one external token issuer and says which of its tokens the
+    pool accepts. A workload exchanges a token from that issuer at the security
+    token service for a short-lived CBWS token, and then asks IAM for a token of
+    a service account it may impersonate.
+
+    `{project}` in a request accepts the project's id or its name. Responses
+    name the project by its name, such as `projects/my-project`, as the other
+    CBWS APIs do.
+
+    Every method checks its permission on the project, and needs
+    `sts.cbws.cloud` enabled on the project.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.ListWorkloadIdentityPools = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/ListWorkloadIdentityPools',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityPoolsRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityPoolsResponse.FromString,
+                _registered_method=True)
+        self.GetWorkloadIdentityPool = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/GetWorkloadIdentityPool',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.GetWorkloadIdentityPoolRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+                _registered_method=True)
+        self.CreateWorkloadIdentityPool = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/CreateWorkloadIdentityPool',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.CreateWorkloadIdentityPoolRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+                _registered_method=True)
+        self.UpdateWorkloadIdentityPool = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UpdateWorkloadIdentityPool',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UpdateWorkloadIdentityPoolRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+                _registered_method=True)
+        self.DeleteWorkloadIdentityPool = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/DeleteWorkloadIdentityPool',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.DeleteWorkloadIdentityPoolRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+                _registered_method=True)
+        self.UndeleteWorkloadIdentityPool = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UndeleteWorkloadIdentityPool',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UndeleteWorkloadIdentityPoolRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+                _registered_method=True)
+        self.ListWorkloadIdentityProviders = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/ListWorkloadIdentityProviders',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityProvidersRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityProvidersResponse.FromString,
+                _registered_method=True)
+        self.GetWorkloadIdentityProvider = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/GetWorkloadIdentityProvider',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.GetWorkloadIdentityProviderRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+                _registered_method=True)
+        self.CreateWorkloadIdentityProvider = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/CreateWorkloadIdentityProvider',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.CreateWorkloadIdentityProviderRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+                _registered_method=True)
+        self.UpdateWorkloadIdentityProvider = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UpdateWorkloadIdentityProvider',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UpdateWorkloadIdentityProviderRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+                _registered_method=True)
+        self.DeleteWorkloadIdentityProvider = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/DeleteWorkloadIdentityProvider',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.DeleteWorkloadIdentityProviderRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+                _registered_method=True)
+        self.UndeleteWorkloadIdentityProvider = channel.unary_unary(
+                '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UndeleteWorkloadIdentityProvider',
+                request_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UndeleteWorkloadIdentityProviderRequest.SerializeToString,
+                response_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+                _registered_method=True)
+
+
+class WorkloadIdentityPoolServiceServicer(object):
+    """Manages workload identity pools and the providers they trust.
+
+    A workload identity pool lets workloads outside CBWS, such as CI jobs or
+    pods in a Kubernetes cluster, act as a service account without a key file.
+    A provider names one external token issuer and says which of its tokens the
+    pool accepts. A workload exchanges a token from that issuer at the security
+    token service for a short-lived CBWS token, and then asks IAM for a token of
+    a service account it may impersonate.
+
+    `{project}` in a request accepts the project's id or its name. Responses
+    name the project by its name, such as `projects/my-project`, as the other
+    CBWS APIs do.
+
+    Every method checks its permission on the project, and needs
+    `sts.cbws.cloud` enabled on the project.
+    """
+
+    def ListWorkloadIdentityPools(self, request, context):
+        """Lists the workload identity pools of a project, by name. Requires
+        `sts.cbws.cloud/WorkloadIdentityPool/list` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetWorkloadIdentityPool(self, request, context):
+        """Gets a workload identity pool. Requires
+        `sts.cbws.cloud/WorkloadIdentityPool/get` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateWorkloadIdentityPool(self, request, context):
+        """Creates a workload identity pool in a project. Requires
+        `sts.cbws.cloud/WorkloadIdentityPool/create` on the project.
+
+        A pool trusts nothing until a provider is created in it.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateWorkloadIdentityPool(self, request, context):
+        """Updates a workload identity pool. Requires
+        `sts.cbws.cloud/WorkloadIdentityPool/update` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeleteWorkloadIdentityPool(self, request, context):
+        """Deletes a workload identity pool and returns it in state
+        `STATE_DELETED`. Requires `sts.cbws.cloud/WorkloadIdentityPool/delete`
+        on the project.
+
+        No token is exchanged through the pool from then on, whatever the state
+        of its providers. The pool and its providers are kept, so
+        [UndeleteWorkloadIdentityPool][cbws.sts.v1alpha1.WorkloadIdentityPoolService.UndeleteWorkloadIdentityPool]
+        restores it as it was. Its name stays taken while it is kept.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UndeleteWorkloadIdentityPool(self, request, context):
+        """Restores a deleted workload identity pool. Requires
+        `sts.cbws.cloud/WorkloadIdentityPool/undelete` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListWorkloadIdentityProviders(self, request, context):
+        """Lists the providers of a workload identity pool, by name. Requires
+        `sts.cbws.cloud/WorkloadIdentityProvider/list` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetWorkloadIdentityProvider(self, request, context):
+        """Gets a workload identity provider. Requires
+        `sts.cbws.cloud/WorkloadIdentityProvider/get` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateWorkloadIdentityProvider(self, request, context):
+        """Creates a provider in a workload identity pool. Requires
+        `sts.cbws.cloud/WorkloadIdentityProvider/create` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateWorkloadIdentityProvider(self, request, context):
+        """Updates a workload identity provider. Requires
+        `sts.cbws.cloud/WorkloadIdentityProvider/update` on the project.
+
+        A change applies to the next exchange. Tokens that were already
+        exchanged stay valid until they expire.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeleteWorkloadIdentityProvider(self, request, context):
+        """Deletes a workload identity provider and returns it in state
+        `STATE_DELETED`. Requires
+        `sts.cbws.cloud/WorkloadIdentityProvider/delete` on the project.
+
+        No token is exchanged through the provider from then on. The provider is
+        kept, so
+        [UndeleteWorkloadIdentityProvider][cbws.sts.v1alpha1.WorkloadIdentityPoolService.UndeleteWorkloadIdentityProvider]
+        restores it as it was. Its name stays taken while it is kept.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UndeleteWorkloadIdentityProvider(self, request, context):
+        """Restores a deleted workload identity provider. Requires
+        `sts.cbws.cloud/WorkloadIdentityProvider/undelete` on the project.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_WorkloadIdentityPoolServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'ListWorkloadIdentityPools': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListWorkloadIdentityPools,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityPoolsRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityPoolsResponse.SerializeToString,
+            ),
+            'GetWorkloadIdentityPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetWorkloadIdentityPool,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.GetWorkloadIdentityPoolRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.SerializeToString,
+            ),
+            'CreateWorkloadIdentityPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateWorkloadIdentityPool,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.CreateWorkloadIdentityPoolRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.SerializeToString,
+            ),
+            'UpdateWorkloadIdentityPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateWorkloadIdentityPool,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UpdateWorkloadIdentityPoolRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.SerializeToString,
+            ),
+            'DeleteWorkloadIdentityPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeleteWorkloadIdentityPool,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.DeleteWorkloadIdentityPoolRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.SerializeToString,
+            ),
+            'UndeleteWorkloadIdentityPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.UndeleteWorkloadIdentityPool,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UndeleteWorkloadIdentityPoolRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.SerializeToString,
+            ),
+            'ListWorkloadIdentityProviders': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListWorkloadIdentityProviders,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityProvidersRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityProvidersResponse.SerializeToString,
+            ),
+            'GetWorkloadIdentityProvider': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetWorkloadIdentityProvider,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.GetWorkloadIdentityProviderRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.SerializeToString,
+            ),
+            'CreateWorkloadIdentityProvider': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateWorkloadIdentityProvider,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.CreateWorkloadIdentityProviderRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.SerializeToString,
+            ),
+            'UpdateWorkloadIdentityProvider': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateWorkloadIdentityProvider,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UpdateWorkloadIdentityProviderRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.SerializeToString,
+            ),
+            'DeleteWorkloadIdentityProvider': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeleteWorkloadIdentityProvider,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.DeleteWorkloadIdentityProviderRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.SerializeToString,
+            ),
+            'UndeleteWorkloadIdentityProvider': grpc.unary_unary_rpc_method_handler(
+                    servicer.UndeleteWorkloadIdentityProvider,
+                    request_deserializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UndeleteWorkloadIdentityProviderRequest.FromString,
+                    response_serializer=cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'cbws.sts.v1alpha1.WorkloadIdentityPoolService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('cbws.sts.v1alpha1.WorkloadIdentityPoolService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class WorkloadIdentityPoolService(object):
+    """Manages workload identity pools and the providers they trust.
+
+    A workload identity pool lets workloads outside CBWS, such as CI jobs or
+    pods in a Kubernetes cluster, act as a service account without a key file.
+    A provider names one external token issuer and says which of its tokens the
+    pool accepts. A workload exchanges a token from that issuer at the security
+    token service for a short-lived CBWS token, and then asks IAM for a token of
+    a service account it may impersonate.
+
+    `{project}` in a request accepts the project's id or its name. Responses
+    name the project by its name, such as `projects/my-project`, as the other
+    CBWS APIs do.
+
+    Every method checks its permission on the project, and needs
+    `sts.cbws.cloud` enabled on the project.
+    """
+
+    @staticmethod
+    def ListWorkloadIdentityPools(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/ListWorkloadIdentityPools',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityPoolsRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityPoolsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetWorkloadIdentityPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/GetWorkloadIdentityPool',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.GetWorkloadIdentityPoolRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateWorkloadIdentityPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/CreateWorkloadIdentityPool',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.CreateWorkloadIdentityPoolRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateWorkloadIdentityPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UpdateWorkloadIdentityPool',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UpdateWorkloadIdentityPoolRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeleteWorkloadIdentityPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/DeleteWorkloadIdentityPool',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.DeleteWorkloadIdentityPoolRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UndeleteWorkloadIdentityPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UndeleteWorkloadIdentityPool',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UndeleteWorkloadIdentityPoolRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityPool.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListWorkloadIdentityProviders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/ListWorkloadIdentityProviders',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityProvidersRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.ListWorkloadIdentityProvidersResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetWorkloadIdentityProvider(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/GetWorkloadIdentityProvider',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.GetWorkloadIdentityProviderRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateWorkloadIdentityProvider(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/CreateWorkloadIdentityProvider',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.CreateWorkloadIdentityProviderRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateWorkloadIdentityProvider(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UpdateWorkloadIdentityProvider',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UpdateWorkloadIdentityProviderRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeleteWorkloadIdentityProvider(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/DeleteWorkloadIdentityProvider',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.DeleteWorkloadIdentityProviderRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UndeleteWorkloadIdentityProvider(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.sts.v1alpha1.WorkloadIdentityPoolService/UndeleteWorkloadIdentityProvider',
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pools__pb2.UndeleteWorkloadIdentityProviderRequest.SerializeToString,
+            cbws_dot_sts_dot_v1alpha1_dot_workload__identity__pool__pb2.WorkloadIdentityProvider.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
