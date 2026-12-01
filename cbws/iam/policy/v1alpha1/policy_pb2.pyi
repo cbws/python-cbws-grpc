@@ -1,3 +1,4 @@
+from google.type import expr_pb2 as _expr_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -15,11 +16,13 @@ class Policy(_message.Message):
     def __init__(self, bindings: _Optional[_Iterable[_Union[Binding, _Mapping]]] = ..., etag: _Optional[bytes] = ...) -> None: ...
 
 class Binding(_message.Message):
-    __slots__ = ("role", "description", "members")
+    __slots__ = ("role", "description", "members", "condition")
     ROLE_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     MEMBERS_FIELD_NUMBER: _ClassVar[int]
+    CONDITION_FIELD_NUMBER: _ClassVar[int]
     role: str
     description: str
     members: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, role: _Optional[str] = ..., description: _Optional[str] = ..., members: _Optional[_Iterable[str]] = ...) -> None: ...
+    condition: _expr_pb2.Expr
+    def __init__(self, role: _Optional[str] = ..., description: _Optional[str] = ..., members: _Optional[_Iterable[str]] = ..., condition: _Optional[_Union[_expr_pb2.Expr, _Mapping]] = ...) -> None: ...

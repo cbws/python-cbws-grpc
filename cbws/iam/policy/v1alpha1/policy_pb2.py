@@ -22,9 +22,10 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.type import expr_pb2 as google_dot_type_dot_expr__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%cbws/iam/policy/v1alpha1/policy.proto\x12\x18\x63\x62ws.iam.policy.v1alpha1\"[\n\x06Policy\x12=\n\x08\x62indings\x18\x04 \x03(\x0b\x32!.cbws.iam.policy.v1alpha1.BindingR\x08\x62indings\x12\x12\n\x04\x65tag\x18\x03 \x01(\x0cR\x04\x65tag\"Y\n\x07\x42inding\x12\x12\n\x04role\x18\x01 \x01(\tR\x04role\x12 \n\x0b\x64\x65scription\x18\x03 \x01(\tR\x0b\x64\x65scription\x12\x18\n\x07members\x18\x02 \x03(\tR\x07membersB\xe5\x01\n\x1c\x63om.cbws.iam.policy.v1alpha1B\x0bPolicyProtoP\x01Z5github.com/cbws/go-cbws-grpc/cbws/iam/policy/v1alpha1\xa2\x02\x03\x43IP\xaa\x02\x18\x43\x62ws.Iam.Policy.V1alpha1\xca\x02\x18\x43\x62ws\\Iam\\Policy\\V1alpha1\xe2\x02$Cbws\\Iam\\Policy\\V1alpha1\\GPBMetadata\xea\x02\x1b\x43\x62ws::Iam::Policy::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%cbws/iam/policy/v1alpha1/policy.proto\x12\x18\x63\x62ws.iam.policy.v1alpha1\x1a\x16google/type/expr.proto\"[\n\x06Policy\x12=\n\x08\x62indings\x18\x04 \x03(\x0b\x32!.cbws.iam.policy.v1alpha1.BindingR\x08\x62indings\x12\x12\n\x04\x65tag\x18\x03 \x01(\x0cR\x04\x65tag\"\x8a\x01\n\x07\x42inding\x12\x12\n\x04role\x18\x01 \x01(\tR\x04role\x12 \n\x0b\x64\x65scription\x18\x03 \x01(\tR\x0b\x64\x65scription\x12\x18\n\x07members\x18\x02 \x03(\tR\x07members\x12/\n\tcondition\x18\x04 \x01(\x0b\x32\x11.google.type.ExprR\tconditionB\xe5\x01\n\x1c\x63om.cbws.iam.policy.v1alpha1B\x0bPolicyProtoP\x01Z5github.com/cbws/go-cbws-grpc/cbws/iam/policy/v1alpha1\xa2\x02\x03\x43IP\xaa\x02\x18\x43\x62ws.Iam.Policy.V1alpha1\xca\x02\x18\x43\x62ws\\Iam\\Policy\\V1alpha1\xe2\x02$Cbws\\Iam\\Policy\\V1alpha1\\GPBMetadata\xea\x02\x1b\x43\x62ws::Iam::Policy::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,8 +33,8 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.iam.policy.v1alpha1.po
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\034com.cbws.iam.policy.v1alpha1B\013PolicyProtoP\001Z5github.com/cbws/go-cbws-grpc/cbws/iam/policy/v1alpha1\242\002\003CIP\252\002\030Cbws.Iam.Policy.V1alpha1\312\002\030Cbws\\Iam\\Policy\\V1alpha1\342\002$Cbws\\Iam\\Policy\\V1alpha1\\GPBMetadata\352\002\033Cbws::Iam::Policy::V1alpha1'
-  _globals['_POLICY']._serialized_start=67
-  _globals['_POLICY']._serialized_end=158
-  _globals['_BINDING']._serialized_start=160
-  _globals['_BINDING']._serialized_end=249
+  _globals['_POLICY']._serialized_start=91
+  _globals['_POLICY']._serialized_end=182
+  _globals['_BINDING']._serialized_start=185
+  _globals['_BINDING']._serialized_end=323
 # @@protoc_insertion_point(module_scope)
