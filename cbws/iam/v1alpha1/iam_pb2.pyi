@@ -116,6 +116,28 @@ class GenerateAccessTokenResponse(_message.Message):
     token_id: str
     def __init__(self, access_token: _Optional[str] = ..., expire_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., token_id: _Optional[str] = ...) -> None: ...
 
+class GenerateIdTokenRequest(_message.Message):
+    __slots__ = ("name", "delegates", "audience", "include_email")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    DELEGATES_FIELD_NUMBER: _ClassVar[int]
+    AUDIENCE_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_EMAIL_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    delegates: _containers.RepeatedScalarFieldContainer[str]
+    audience: str
+    include_email: bool
+    def __init__(self, name: _Optional[str] = ..., delegates: _Optional[_Iterable[str]] = ..., audience: _Optional[str] = ..., include_email: bool = ...) -> None: ...
+
+class GenerateIdTokenResponse(_message.Message):
+    __slots__ = ("token", "expire_time", "token_id")
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    EXPIRE_TIME_FIELD_NUMBER: _ClassVar[int]
+    TOKEN_ID_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    expire_time: _timestamp_pb2.Timestamp
+    token_id: str
+    def __init__(self, token: _Optional[str] = ..., expire_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., token_id: _Optional[str] = ...) -> None: ...
+
 class SignJwtRequest(_message.Message):
     __slots__ = ("name", "payload")
     NAME_FIELD_NUMBER: _ClassVar[int]

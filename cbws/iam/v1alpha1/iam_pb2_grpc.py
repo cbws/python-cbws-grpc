@@ -53,6 +53,11 @@ class IAMServiceStub(object):
                 request_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateAccessTokenRequest.SerializeToString,
                 response_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateAccessTokenResponse.FromString,
                 _registered_method=True)
+        self.GenerateIdToken = channel.unary_unary(
+                '/cbws.iam.v1alpha1.IAMService/GenerateIdToken',
+                request_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateIdTokenRequest.SerializeToString,
+                response_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateIdTokenResponse.FromString,
+                _registered_method=True)
         self.SignJwt = channel.unary_unary(
                 '/cbws.iam.v1alpha1.IAMService/SignJwt',
                 request_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.SignJwtRequest.SerializeToString,
@@ -154,6 +159,20 @@ class IAMServiceServicer(object):
         """Generates an OAuth 2.0 access token for a service account, valid for
         one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
         the service account.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GenerateIdToken(self, request, context):
+        """Generates an OpenID Connect ID token for a service account, which proves
+        the account's identity to a verifier outside CBWS. The token is signed by
+        `https://accounts.cbws.cloud/`, and a verifier checks it against that
+        issuer's OIDC discovery document. It does not let its holder call CBWS
+        APIs as the account.
+
+        Requires `iam.cbws.xyz/ServiceAccount/generateIdToken` on the service
+        account, unless the caller is that service account.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -289,6 +308,11 @@ def add_IAMServiceServicer_to_server(servicer, server):
                     servicer.GenerateAccessToken,
                     request_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateAccessTokenRequest.FromString,
                     response_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateAccessTokenResponse.SerializeToString,
+            ),
+            'GenerateIdToken': grpc.unary_unary_rpc_method_handler(
+                    servicer.GenerateIdToken,
+                    request_deserializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateIdTokenRequest.FromString,
+                    response_serializer=cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateIdTokenResponse.SerializeToString,
             ),
             'SignJwt': grpc.unary_unary_rpc_method_handler(
                     servicer.SignJwt,
@@ -498,6 +522,33 @@ class IAMService(object):
             '/cbws.iam.v1alpha1.IAMService/GenerateAccessToken',
             cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateAccessTokenRequest.SerializeToString,
             cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateAccessTokenResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GenerateIdToken(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.iam.v1alpha1.IAMService/GenerateIdToken',
+            cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateIdTokenRequest.SerializeToString,
+            cbws_dot_iam_dot_v1alpha1_dot_iam__pb2.GenerateIdTokenResponse.FromString,
             options,
             channel_credentials,
             insecure,
