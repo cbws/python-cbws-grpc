@@ -65,3 +65,21 @@ class DeleteProjectRequest(_message.Message):
 class DeleteProjectMetadata(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
+
+class MoveProjectRequest(_message.Message):
+    __slots__ = ("name", "destination_parent", "etag")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    DESTINATION_PARENT_FIELD_NUMBER: _ClassVar[int]
+    ETAG_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    destination_parent: str
+    etag: str
+    def __init__(self, name: _Optional[str] = ..., destination_parent: _Optional[str] = ..., etag: _Optional[str] = ...) -> None: ...
+
+class MoveProjectMetadata(_message.Message):
+    __slots__ = ("source_parent", "destination_parent")
+    SOURCE_PARENT_FIELD_NUMBER: _ClassVar[int]
+    DESTINATION_PARENT_FIELD_NUMBER: _ClassVar[int]
+    source_parent: str
+    destination_parent: str
+    def __init__(self, source_parent: _Optional[str] = ..., destination_parent: _Optional[str] = ...) -> None: ...

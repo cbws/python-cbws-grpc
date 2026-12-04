@@ -2,3 +2,472 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from cbws.iam.policy.v1alpha1 import policy_pb2 as cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2
+from cbws.iam.policy.v1alpha1 import request_response_pb2 as cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2
+from cbws.projects.v1alpha1 import folder_pb2 as cbws_dot_projects_dot_v1alpha1_dot_folder__pb2
+from cbws.projects.v1alpha1 import folders_pb2 as cbws_dot_projects_dot_v1alpha1_dot_folders__pb2
+from google.longrunning import operations_pb2 as google_dot_longrunning_dot_operations__pb2
+
+
+class FoldersServiceStub(object):
+    """Manages folders, which group projects and other folders inside an
+    organization, and their IAM policies.
+
+    Folders nest up to ten levels below an organization, and a parent holds at
+    most 300 folders directly.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.CreateFolder = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/CreateFolder',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.CreateFolderRequest.SerializeToString,
+                response_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.FromString,
+                _registered_method=True)
+        self.ListFolders = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/ListFolders',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.ListFoldersRequest.SerializeToString,
+                response_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.ListFoldersResponse.FromString,
+                _registered_method=True)
+        self.GetFolder = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/GetFolder',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.GetFolderRequest.SerializeToString,
+                response_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.FromString,
+                _registered_method=True)
+        self.UpdateFolder = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/UpdateFolder',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.UpdateFolderRequest.SerializeToString,
+                response_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.FromString,
+                _registered_method=True)
+        self.MoveFolder = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/MoveFolder',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.MoveFolderRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+        self.DeleteFolder = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/DeleteFolder',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.DeleteFolderRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+        self.GetPolicy = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/GetPolicy',
+                request_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.GetPolicyRequest.SerializeToString,
+                response_deserializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2.Policy.FromString,
+                _registered_method=True)
+        self.SetPolicy = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/SetPolicy',
+                request_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.SetPolicyRequest.SerializeToString,
+                response_deserializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2.Policy.FromString,
+                _registered_method=True)
+        self.TestPermissions = channel.unary_unary(
+                '/cbws.projects.v1alpha1.FoldersService/TestPermissions',
+                request_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.TestPermissionsRequest.SerializeToString,
+                response_deserializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.TestPermissionsResponse.FromString,
+                _registered_method=True)
+
+
+class FoldersServiceServicer(object):
+    """Manages folders, which group projects and other folders inside an
+    organization, and their IAM policies.
+
+    Folders nest up to ten levels below an organization, and a parent holds at
+    most 300 folders directly.
+    """
+
+    def CreateFolder(self, request, context):
+        """Creates a folder and returns it. Requires
+        `projects.cbws.xyz/Folder/create` on the parent organization or folder.
+
+        A display name already used by a sibling fails with ALREADY_EXISTS. A
+        folder that would be nested deeper than ten levels, or a parent that
+        already holds 300 folders, fails with FAILED_PRECONDITION.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListFolders(self, request, context):
+        """Lists the folders directly below an organization or a folder. Requires
+        `projects.cbws.xyz/Folder/list` on the parent.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetFolder(self, request, context):
+        """Gets a folder. Requires `projects.cbws.xyz/Folder/get` on the folder.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateFolder(self, request, context):
+        """Updates a folder and returns it. Requires
+        `projects.cbws.xyz/Folder/update` on the folder. Only the display name
+        can be changed; the parent changes with
+        [MoveFolder][cbws.projects.v1alpha1.FoldersService.MoveFolder].
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def MoveFolder(self, request, context):
+        """Moves a folder, with everything inside it, below another organization
+        or folder in the same organization.
+
+        Requires `projects.cbws.xyz/Folder/move` on the folder and
+        `projects.cbws.xyz/Folder/create` on the destination. Moving a folder
+        changes the policies everything inside it inherits, which is why both
+        ends are checked. A move below the folder itself or one of its
+        descendants fails with INVALID_ARGUMENT.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeleteFolder(self, request, context):
+        """Deletes a folder. Requires `projects.cbws.xyz/Folder/delete` on the
+        folder.
+
+        A folder that still holds a folder or a project cannot be deleted: the
+        call fails with FAILED_PRECONDITION.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetPolicy(self, request, context):
+        """Gets the IAM policy of a folder. Requires
+        `projects.cbws.xyz/Folder/getIAMPolicy` on the folder. The `resource`
+        is the folder's resource name, such as `folders/{folder}`.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetPolicy(self, request, context):
+        """Replaces the IAM policy of a folder. Requires
+        `projects.cbws.xyz/Folder/setIAMPolicy` on the folder. The policy
+        applies to every folder and project inside it.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def TestPermissions(self, request, context):
+        """Returns which of the given permissions the caller has on a folder.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_FoldersServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'CreateFolder': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateFolder,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.CreateFolderRequest.FromString,
+                    response_serializer=cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.SerializeToString,
+            ),
+            'ListFolders': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListFolders,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.ListFoldersRequest.FromString,
+                    response_serializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.ListFoldersResponse.SerializeToString,
+            ),
+            'GetFolder': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetFolder,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.GetFolderRequest.FromString,
+                    response_serializer=cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.SerializeToString,
+            ),
+            'UpdateFolder': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateFolder,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.UpdateFolderRequest.FromString,
+                    response_serializer=cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.SerializeToString,
+            ),
+            'MoveFolder': grpc.unary_unary_rpc_method_handler(
+                    servicer.MoveFolder,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.MoveFolderRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'DeleteFolder': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeleteFolder,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.DeleteFolderRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'GetPolicy': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetPolicy,
+                    request_deserializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.GetPolicyRequest.FromString,
+                    response_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2.Policy.SerializeToString,
+            ),
+            'SetPolicy': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetPolicy,
+                    request_deserializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.SetPolicyRequest.FromString,
+                    response_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2.Policy.SerializeToString,
+            ),
+            'TestPermissions': grpc.unary_unary_rpc_method_handler(
+                    servicer.TestPermissions,
+                    request_deserializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.TestPermissionsRequest.FromString,
+                    response_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.TestPermissionsResponse.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'cbws.projects.v1alpha1.FoldersService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('cbws.projects.v1alpha1.FoldersService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class FoldersService(object):
+    """Manages folders, which group projects and other folders inside an
+    organization, and their IAM policies.
+
+    Folders nest up to ten levels below an organization, and a parent holds at
+    most 300 folders directly.
+    """
+
+    @staticmethod
+    def CreateFolder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/CreateFolder',
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.CreateFolderRequest.SerializeToString,
+            cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListFolders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/ListFolders',
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.ListFoldersRequest.SerializeToString,
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.ListFoldersResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetFolder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/GetFolder',
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.GetFolderRequest.SerializeToString,
+            cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateFolder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/UpdateFolder',
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.UpdateFolderRequest.SerializeToString,
+            cbws_dot_projects_dot_v1alpha1_dot_folder__pb2.Folder.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def MoveFolder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/MoveFolder',
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.MoveFolderRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeleteFolder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/DeleteFolder',
+            cbws_dot_projects_dot_v1alpha1_dot_folders__pb2.DeleteFolderRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetPolicy(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/GetPolicy',
+            cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.GetPolicyRequest.SerializeToString,
+            cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2.Policy.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetPolicy(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/SetPolicy',
+            cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.SetPolicyRequest.SerializeToString,
+            cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2.Policy.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def TestPermissions(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.FoldersService/TestPermissions',
+            cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.TestPermissionsRequest.SerializeToString,
+            cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.TestPermissionsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

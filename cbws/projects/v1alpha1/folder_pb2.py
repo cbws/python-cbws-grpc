@@ -22,9 +22,12 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#cbws/projects/v1alpha1/folder.proto\x12\x16\x63\x62ws.projects.v1alpha1B\xd8\x01\n\x1a\x63om.cbws.projects.v1alpha1B\x0b\x46olderProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xa2\x02\x03\x43PX\xaa\x02\x16\x43\x62ws.Projects.V1alpha1\xca\x02\x16\x43\x62ws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18\x43\x62ws::Projects::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#cbws/projects/v1alpha1/folder.proto\x12\x16\x63\x62ws.projects.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdf\x02\n\x06\x46older\x12\x18\n\x04name\x18\x01 \x01(\tB\x04\xe2\x41\x01\x03R\x04name\x12\x1d\n\x06parent\x18\x02 \x01(\tB\x05\xe2\x41\x02\x02\x05R\x06parent\x12\'\n\x0c\x64isplay_name\x18\x03 \x01(\tB\x04\xe2\x41\x01\x02R\x0b\x64isplayName\x12(\n\x0corganization\x18\x04 \x01(\tB\x04\xe2\x41\x01\x03R\x0corganization\x12\x41\n\x0b\x63reate_time\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12\x41\n\x0bupdate_time\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\nupdateTime\x12\x12\n\x04\x65tag\x18\x07 \x01(\tR\x04\x65tag:/\xea\x41,\n\x18projects.cbws.xyz/Folder\x12\x10\x66olders/{folder}B\xd8\x01\n\x1a\x63om.cbws.projects.v1alpha1B\x0b\x46olderProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xa2\x02\x03\x43PX\xaa\x02\x16\x43\x62ws.Projects.V1alpha1\xca\x02\x16\x43\x62ws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18\x43\x62ws::Projects::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +35,20 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.projects.v1alpha1.fold
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\032com.cbws.projects.v1alpha1B\013FolderProtoP\001Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\242\002\003CPX\252\002\026Cbws.Projects.V1alpha1\312\002\026Cbws\\Projects\\V1alpha1\342\002\"Cbws\\Projects\\V1alpha1\\GPBMetadata\352\002\030Cbws::Projects::V1alpha1'
+  _globals['_FOLDER'].fields_by_name['name']._loaded_options = None
+  _globals['_FOLDER'].fields_by_name['name']._serialized_options = b'\342A\001\003'
+  _globals['_FOLDER'].fields_by_name['parent']._loaded_options = None
+  _globals['_FOLDER'].fields_by_name['parent']._serialized_options = b'\342A\002\002\005'
+  _globals['_FOLDER'].fields_by_name['display_name']._loaded_options = None
+  _globals['_FOLDER'].fields_by_name['display_name']._serialized_options = b'\342A\001\002'
+  _globals['_FOLDER'].fields_by_name['organization']._loaded_options = None
+  _globals['_FOLDER'].fields_by_name['organization']._serialized_options = b'\342A\001\003'
+  _globals['_FOLDER'].fields_by_name['create_time']._loaded_options = None
+  _globals['_FOLDER'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_FOLDER'].fields_by_name['update_time']._loaded_options = None
+  _globals['_FOLDER'].fields_by_name['update_time']._serialized_options = b'\342A\001\003'
+  _globals['_FOLDER']._loaded_options = None
+  _globals['_FOLDER']._serialized_options = b'\352A,\n\030projects.cbws.xyz/Folder\022\020folders/{folder}'
+  _globals['_FOLDER']._serialized_start=157
+  _globals['_FOLDER']._serialized_end=508
 # @@protoc_insertion_point(module_scope)

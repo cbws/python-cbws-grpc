@@ -44,6 +44,11 @@ class ProjectsServiceStub(object):
                 request_serializer=cbws_dot_projects_dot_v1alpha1_dot_projects__pb2.DeleteProjectRequest.SerializeToString,
                 response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
                 _registered_method=True)
+        self.MoveProject = channel.unary_unary(
+                '/cbws.projects.v1alpha1.ProjectsService/MoveProject',
+                request_serializer=cbws_dot_projects_dot_v1alpha1_dot_projects__pb2.MoveProjectRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
         self.GetPolicy = channel.unary_unary(
                 '/cbws.projects.v1alpha1.ProjectsService/GetPolicy',
                 request_serializer=cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2.GetPolicyRequest.SerializeToString,
@@ -66,8 +71,9 @@ class ProjectsServiceServicer(object):
     """
 
     def CreateProject(self, request, context):
-        """Creates a project in an organization and returns it. Requires
-        `projects.cbws.xyz/Project/create` on the organization.
+        """Creates a project in an organization, directly or in one of its
+        folders, and returns it. Requires `projects.cbws.xyz/Project/create` on
+        the parent, so a grant on a folder is enough to create a project in it.
 
         The new project's IAM policy has two bindings: the caller gets the
         `roles/owner` role, and a CBWS support principal gets the
@@ -81,7 +87,7 @@ class ProjectsServiceServicer(object):
 
     def ListProjects(self, request, context):
         """Lists the projects the caller has `projects.cbws.xyz/Project/get` on,
-        either on the project itself or on its organization.
+        on the project itself, on its organization, or on a folder above it.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -112,6 +118,18 @@ class ProjectsServiceServicer(object):
         fails with FAILED_PRECONDITION. Disable every service first.
 
         The returned operation is already done, and its response is empty.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def MoveProject(self, request, context):
+        """Moves a project below another folder, or directly below its
+        organization. The project stays in the same organization.
+
+        Requires `projects.cbws.xyz/Project/move` on the project and
+        `projects.cbws.xyz/Project/create` on the destination. Moving a project
+        changes the policies it inherits, which is why both ends are checked.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -176,6 +194,11 @@ def add_ProjectsServiceServicer_to_server(servicer, server):
             'DeleteProject': grpc.unary_unary_rpc_method_handler(
                     servicer.DeleteProject,
                     request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_projects__pb2.DeleteProjectRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'MoveProject': grpc.unary_unary_rpc_method_handler(
+                    servicer.MoveProject,
+                    request_deserializer=cbws_dot_projects_dot_v1alpha1_dot_projects__pb2.MoveProjectRequest.FromString,
                     response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
             ),
             'GetPolicy': grpc.unary_unary_rpc_method_handler(
@@ -329,6 +352,33 @@ class ProjectsService(object):
             target,
             '/cbws.projects.v1alpha1.ProjectsService/DeleteProject',
             cbws_dot_projects_dot_v1alpha1_dot_projects__pb2.DeleteProjectRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def MoveProject(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.projects.v1alpha1.ProjectsService/MoveProject',
+            cbws_dot_projects_dot_v1alpha1_dot_projects__pb2.MoveProjectRequest.SerializeToString,
             google_dot_longrunning_dot_operations__pb2.Operation.FromString,
             options,
             channel_credentials,

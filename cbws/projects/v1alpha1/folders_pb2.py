@@ -22,9 +22,19 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from cbws.iam.options.v1alpha1 import options_pb2 as cbws_dot_iam_dot_options_dot_v1alpha1_dot_options__pb2
+from cbws.iam.policy.v1alpha1 import policy_pb2 as cbws_dot_iam_dot_policy_dot_v1alpha1_dot_policy__pb2
+from cbws.iam.policy.v1alpha1 import request_response_pb2 as cbws_dot_iam_dot_policy_dot_v1alpha1_dot_request__response__pb2
+from cbws.projects.v1alpha1 import folder_pb2 as cbws_dot_projects_dot_v1alpha1_dot_folder__pb2
+from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
+from google.api import client_pb2 as google_dot_api_dot_client__pb2
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.longrunning import operations_pb2 as google_dot_longrunning_dot_operations__pb2
+from google.protobuf import field_mask_pb2 as google_dot_protobuf_dot_field__mask__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$cbws/projects/v1alpha1/folders.proto\x12\x16\x63\x62ws.projects.v1alpha1B\xd9\x01\n\x1a\x63om.cbws.projects.v1alpha1B\x0c\x46oldersProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xa2\x02\x03\x43PX\xaa\x02\x16\x43\x62ws.Projects.V1alpha1\xca\x02\x16\x43\x62ws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18\x43\x62ws::Projects::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$cbws/projects/v1alpha1/folders.proto\x12\x16\x63\x62ws.projects.v1alpha1\x1a\'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a#cbws/projects/v1alpha1/folder.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\"S\n\x13\x43reateFolderRequest\x12<\n\x06\x66older\x18\x01 \x01(\x0b\x32\x1e.cbws.projects.v1alpha1.FolderB\x04\xe2\x41\x01\x02R\x06\x66older\"z\n\x12ListFoldersRequest\x12\x1c\n\x06parent\x18\x01 \x01(\tB\x04\xe2\x41\x01\x02R\x06parent\x12!\n\tpage_size\x18\x02 \x01(\x05\x42\x04\xe2\x41\x01\x01R\x08pageSize\x12#\n\npage_token\x18\x03 \x01(\tB\x04\xe2\x41\x01\x01R\tpageToken\"w\n\x13ListFoldersResponse\x12\x38\n\x07\x66olders\x18\x01 \x03(\x0b\x32\x1e.cbws.projects.v1alpha1.FolderR\x07\x66olders\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"I\n\x10GetFolderRequest\x12\x35\n\x04name\x18\x01 \x01(\tB!\xe2\x41\x01\x02\xfa\x41\x1a\n\x18projects.cbws.xyz/FolderR\x04name\"\x96\x01\n\x13UpdateFolderRequest\x12<\n\x06\x66older\x18\x01 \x01(\x0b\x32\x1e.cbws.projects.v1alpha1.FolderB\x04\xe2\x41\x01\x02R\x06\x66older\x12\x41\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x04\xe2\x41\x01\x02R\nupdateMask\"\x99\x01\n\x11MoveFolderRequest\x12\x35\n\x04name\x18\x01 \x01(\tB!\xe2\x41\x01\x02\xfa\x41\x1a\n\x18projects.cbws.xyz/FolderR\x04name\x12\x33\n\x12\x64\x65stination_parent\x18\x02 \x01(\tB\x04\xe2\x41\x01\x02R\x11\x64\x65stinationParent\x12\x18\n\x04\x65tag\x18\x03 \x01(\tB\x04\xe2\x41\x01\x01R\x04\x65tag\"h\n\x12MoveFolderMetadata\x12#\n\rsource_parent\x18\x01 \x01(\tR\x0csourceParent\x12-\n\x12\x64\x65stination_parent\x18\x02 \x01(\tR\x11\x64\x65stinationParent\"f\n\x13\x44\x65leteFolderRequest\x12\x35\n\x04name\x18\x01 \x01(\tB!\xe2\x41\x01\x02\xfa\x41\x1a\n\x18projects.cbws.xyz/FolderR\x04name\x12\x18\n\x04\x65tag\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x04\x65tag\"\x16\n\x14\x44\x65leteFolderMetadata2\xe8\r\n\x0e\x46oldersService\x12\x9b\x01\n\x0c\x43reateFolder\x12+.cbws.projects.v1alpha1.CreateFolderRequest\x1a\x1e.cbws.projects.v1alpha1.Folder\">\xda\x41\x06\x66older\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x06\x63reate\x82\xd3\xe4\x93\x02\x1b\"\x11/v1alpha1/folders:\x06\x66older\x12\x9c\x01\n\x0bListFolders\x12*.cbws.projects.v1alpha1.ListFoldersRequest\x1a+.cbws.projects.v1alpha1.ListFoldersResponse\"4\xda\x41\x06parent\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x04list\x82\xd3\xe4\x93\x02\x13\x12\x11/v1alpha1/folders\x12\x91\x01\n\tGetFolder\x12(.cbws.projects.v1alpha1.GetFolderRequest\x1a\x1e.cbws.projects.v1alpha1.Folder\":\xda\x41\x04name\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1alpha1/{name=folders/*}\x12\xb7\x01\n\x0cUpdateFolder\x12+.cbws.projects.v1alpha1.UpdateFolderRequest\x1a\x1e.cbws.projects.v1alpha1.Folder\"Z\xda\x41\x12\x66older,update_mask\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02+2!/v1alpha1/{folder.name=folders/*}:\x06\x66older\x12\xfc\x01\n\nMoveFolder\x12).cbws.projects.v1alpha1.MoveFolderRequest\x1a\x1d.google.longrunning.Operation\"\xa3\x01\xca\x41J\n\x1d\x63\x62ws.projects.v1alpha1.Folder\x12)cbws.projects.v1alpha1.MoveFolderMetadata\xda\x41\x17name,destination_parent\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x04move\x82\xd3\xe4\x93\x02$\"\x1f/v1alpha1/{name=folders/*}:move:\x01*\x12\xe1\x01\n\x0c\x44\x65leteFolder\x12+.cbws.projects.v1alpha1.DeleteFolderRequest\x1a\x1d.google.longrunning.Operation\"\x84\x01\xca\x41\x44\n\x15google.protobuf.Empty\x12+cbws.projects.v1alpha1.DeleteFolderMetadata\xda\x41\x04name\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x06\x64\x65lete\x82\xd3\xe4\x93\x02\x1c*\x1a/v1alpha1/{name=folders/*}\x12\xb0\x01\n\tGetPolicy\x12*.cbws.iam.policy.v1alpha1.GetPolicyRequest\x1a .cbws.iam.policy.v1alpha1.Policy\"U\xda\x41\x08resource\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x0cgetIAMPolicy\x82\xd3\xe4\x93\x02*\"(/v1alpha1/{resource=folders/*}:getPolicy\x12\xba\x01\n\tSetPolicy\x12*.cbws.iam.policy.v1alpha1.SetPolicyRequest\x1a .cbws.iam.policy.v1alpha1.Policy\"_\xda\x41\x0fresource,policy\x82\xb3\x1b\x06\x46older\x8a\xb3\x1b\x0csetIAMPolicy\x82\xd3\xe4\x93\x02-\"(/v1alpha1/{resource=folders/*}:setPolicy:\x01*\x12\xc8\x01\n\x0fTestPermissions\x12\x30.cbws.iam.policy.v1alpha1.TestPermissionsRequest\x1a\x31.cbws.iam.policy.v1alpha1.TestPermissionsResponse\"P\xda\x41\x14resource,permissions\x82\xd3\xe4\x93\x02\x33\"./v1alpha1/{resource=folders/*}:testPermissions:\x01*\x1a-\xca\x41\x13projects.cbws.cloud\xfa\xb2\x1b\x13\n\x11projects.cbws.xyzB\xd9\x01\n\x1a\x63om.cbws.projects.v1alpha1B\x0c\x46oldersProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xa2\x02\x03\x43PX\xaa\x02\x16\x43\x62ws.Projects.V1alpha1\xca\x02\x16\x43\x62ws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18\x43\x62ws::Projects::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +42,68 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.projects.v1alpha1.fold
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\032com.cbws.projects.v1alpha1B\014FoldersProtoP\001Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\242\002\003CPX\252\002\026Cbws.Projects.V1alpha1\312\002\026Cbws\\Projects\\V1alpha1\342\002\"Cbws\\Projects\\V1alpha1\\GPBMetadata\352\002\030Cbws::Projects::V1alpha1'
+  _globals['_CREATEFOLDERREQUEST'].fields_by_name['folder']._loaded_options = None
+  _globals['_CREATEFOLDERREQUEST'].fields_by_name['folder']._serialized_options = b'\342A\001\002'
+  _globals['_LISTFOLDERSREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_LISTFOLDERSREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002'
+  _globals['_LISTFOLDERSREQUEST'].fields_by_name['page_size']._loaded_options = None
+  _globals['_LISTFOLDERSREQUEST'].fields_by_name['page_size']._serialized_options = b'\342A\001\001'
+  _globals['_LISTFOLDERSREQUEST'].fields_by_name['page_token']._loaded_options = None
+  _globals['_LISTFOLDERSREQUEST'].fields_by_name['page_token']._serialized_options = b'\342A\001\001'
+  _globals['_GETFOLDERREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_GETFOLDERREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A\032\n\030projects.cbws.xyz/Folder'
+  _globals['_UPDATEFOLDERREQUEST'].fields_by_name['folder']._loaded_options = None
+  _globals['_UPDATEFOLDERREQUEST'].fields_by_name['folder']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEFOLDERREQUEST'].fields_by_name['update_mask']._loaded_options = None
+  _globals['_UPDATEFOLDERREQUEST'].fields_by_name['update_mask']._serialized_options = b'\342A\001\002'
+  _globals['_MOVEFOLDERREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_MOVEFOLDERREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A\032\n\030projects.cbws.xyz/Folder'
+  _globals['_MOVEFOLDERREQUEST'].fields_by_name['destination_parent']._loaded_options = None
+  _globals['_MOVEFOLDERREQUEST'].fields_by_name['destination_parent']._serialized_options = b'\342A\001\002'
+  _globals['_MOVEFOLDERREQUEST'].fields_by_name['etag']._loaded_options = None
+  _globals['_MOVEFOLDERREQUEST'].fields_by_name['etag']._serialized_options = b'\342A\001\001'
+  _globals['_DELETEFOLDERREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_DELETEFOLDERREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A\032\n\030projects.cbws.xyz/Folder'
+  _globals['_DELETEFOLDERREQUEST'].fields_by_name['etag']._loaded_options = None
+  _globals['_DELETEFOLDERREQUEST'].fields_by_name['etag']._serialized_options = b'\342A\001\001'
+  _globals['_FOLDERSSERVICE']._loaded_options = None
+  _globals['_FOLDERSSERVICE']._serialized_options = b'\312A\023projects.cbws.cloud\372\262\033\023\n\021projects.cbws.xyz'
+  _globals['_FOLDERSSERVICE'].methods_by_name['CreateFolder']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['CreateFolder']._serialized_options = b'\332A\006folder\202\263\033\006Folder\212\263\033\006create\202\323\344\223\002\033\"\021/v1alpha1/folders:\006folder'
+  _globals['_FOLDERSSERVICE'].methods_by_name['ListFolders']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['ListFolders']._serialized_options = b'\332A\006parent\202\263\033\006Folder\212\263\033\004list\202\323\344\223\002\023\022\021/v1alpha1/folders'
+  _globals['_FOLDERSSERVICE'].methods_by_name['GetFolder']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['GetFolder']._serialized_options = b'\332A\004name\202\263\033\006Folder\212\263\033\003get\202\323\344\223\002\034\022\032/v1alpha1/{name=folders/*}'
+  _globals['_FOLDERSSERVICE'].methods_by_name['UpdateFolder']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['UpdateFolder']._serialized_options = b'\332A\022folder,update_mask\202\263\033\006Folder\212\263\033\006update\202\323\344\223\002+2!/v1alpha1/{folder.name=folders/*}:\006folder'
+  _globals['_FOLDERSSERVICE'].methods_by_name['MoveFolder']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['MoveFolder']._serialized_options = b'\312AJ\n\035cbws.projects.v1alpha1.Folder\022)cbws.projects.v1alpha1.MoveFolderMetadata\332A\027name,destination_parent\202\263\033\006Folder\212\263\033\004move\202\323\344\223\002$\"\037/v1alpha1/{name=folders/*}:move:\001*'
+  _globals['_FOLDERSSERVICE'].methods_by_name['DeleteFolder']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['DeleteFolder']._serialized_options = b'\312AD\n\025google.protobuf.Empty\022+cbws.projects.v1alpha1.DeleteFolderMetadata\332A\004name\202\263\033\006Folder\212\263\033\006delete\202\323\344\223\002\034*\032/v1alpha1/{name=folders/*}'
+  _globals['_FOLDERSSERVICE'].methods_by_name['GetPolicy']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['GetPolicy']._serialized_options = b'\332A\010resource\202\263\033\006Folder\212\263\033\014getIAMPolicy\202\323\344\223\002*\"(/v1alpha1/{resource=folders/*}:getPolicy'
+  _globals['_FOLDERSSERVICE'].methods_by_name['SetPolicy']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['SetPolicy']._serialized_options = b'\332A\017resource,policy\202\263\033\006Folder\212\263\033\014setIAMPolicy\202\323\344\223\002-\"(/v1alpha1/{resource=folders/*}:setPolicy:\001*'
+  _globals['_FOLDERSSERVICE'].methods_by_name['TestPermissions']._loaded_options = None
+  _globals['_FOLDERSSERVICE'].methods_by_name['TestPermissions']._serialized_options = b'\332A\024resource,permissions\202\323\344\223\0023\"./v1alpha1/{resource=folders/*}:testPermissions:\001*'
+  _globals['_CREATEFOLDERREQUEST']._serialized_start=416
+  _globals['_CREATEFOLDERREQUEST']._serialized_end=499
+  _globals['_LISTFOLDERSREQUEST']._serialized_start=501
+  _globals['_LISTFOLDERSREQUEST']._serialized_end=623
+  _globals['_LISTFOLDERSRESPONSE']._serialized_start=625
+  _globals['_LISTFOLDERSRESPONSE']._serialized_end=744
+  _globals['_GETFOLDERREQUEST']._serialized_start=746
+  _globals['_GETFOLDERREQUEST']._serialized_end=819
+  _globals['_UPDATEFOLDERREQUEST']._serialized_start=822
+  _globals['_UPDATEFOLDERREQUEST']._serialized_end=972
+  _globals['_MOVEFOLDERREQUEST']._serialized_start=975
+  _globals['_MOVEFOLDERREQUEST']._serialized_end=1128
+  _globals['_MOVEFOLDERMETADATA']._serialized_start=1130
+  _globals['_MOVEFOLDERMETADATA']._serialized_end=1234
+  _globals['_DELETEFOLDERREQUEST']._serialized_start=1236
+  _globals['_DELETEFOLDERREQUEST']._serialized_end=1338
+  _globals['_DELETEFOLDERMETADATA']._serialized_start=1340
+  _globals['_DELETEFOLDERMETADATA']._serialized_end=1362
+  _globals['_FOLDERSSERVICE']._serialized_start=1365
+  _globals['_FOLDERSSERVICE']._serialized_end=3133
 # @@protoc_insertion_point(module_scope)

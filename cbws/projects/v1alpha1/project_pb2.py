@@ -26,7 +26,7 @@ from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior_
 from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$cbws/projects/v1alpha1/project.proto\x12\x16\x63\x62ws.projects.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xc7\x01\n\x07Project\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12\'\n\x0c\x64isplay_name\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x0b\x64isplayName\x12(\n\x0corganization\x18\x03 \x01(\tB\x04\xe2\x41\x01\x03R\x0corganization\x12!\n\tunique_id\x18\x04 \x01(\tB\x04\xe2\x41\x01\x03R\x08uniqueId:2\xea\x41/\n\x19projects.cbws.xyz/Project\x12\x12projects/{project}B\xd9\x01\n\x1a\x63om.cbws.projects.v1alpha1B\x0cProjectProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xa2\x02\x03\x43PX\xaa\x02\x16\x43\x62ws.Projects.V1alpha1\xca\x02\x16\x43\x62ws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18\x43\x62ws::Projects::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$cbws/projects/v1alpha1/project.proto\x12\x16\x63\x62ws.projects.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xf9\x01\n\x07Project\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12\'\n\x0c\x64isplay_name\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x0b\x64isplayName\x12(\n\x0corganization\x18\x03 \x01(\tB\x04\xe2\x41\x01\x03R\x0corganization\x12!\n\tunique_id\x18\x04 \x01(\tB\x04\xe2\x41\x01\x03R\x08uniqueId\x12\x1c\n\x06parent\x18\x05 \x01(\tB\x04\xe2\x41\x01\x03R\x06parent\x12\x12\n\x04\x65tag\x18\x06 \x01(\tR\x04\x65tag:2\xea\x41/\n\x19projects.cbws.xyz/Project\x12\x12projects/{project}B\xd9\x01\n\x1a\x63om.cbws.projects.v1alpha1B\x0cProjectProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xa2\x02\x03\x43PX\xaa\x02\x16\x43\x62ws.Projects.V1alpha1\xca\x02\x16\x43\x62ws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18\x43\x62ws::Projects::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -40,8 +40,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PROJECT'].fields_by_name['organization']._serialized_options = b'\342A\001\003'
   _globals['_PROJECT'].fields_by_name['unique_id']._loaded_options = None
   _globals['_PROJECT'].fields_by_name['unique_id']._serialized_options = b'\342A\001\003'
+  _globals['_PROJECT'].fields_by_name['parent']._loaded_options = None
+  _globals['_PROJECT'].fields_by_name['parent']._serialized_options = b'\342A\001\003'
   _globals['_PROJECT']._loaded_options = None
   _globals['_PROJECT']._serialized_options = b'\352A/\n\031projects.cbws.xyz/Project\022\022projects/{project}'
   _globals['_PROJECT']._serialized_start=125
-  _globals['_PROJECT']._serialized_end=324
+  _globals['_PROJECT']._serialized_end=374
 # @@protoc_insertion_point(module_scope)
