@@ -22,9 +22,17 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from cbws.billing.v1alpha1 import billing_info_pb2 as cbws_dot_billing_dot_v1alpha1_dot_billing__info__pb2
+from cbws.iam.options.v1alpha1 import options_pb2 as cbws_dot_iam_dot_options_dot_v1alpha1_dot_options__pb2
+from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
+from google.api import client_pb2 as google_dot_api_dot_client__pb2
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.longrunning import operations_pb2 as google_dot_longrunning_dot_operations__pb2
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n0cbws/billing/v1alpha1/billing_info_service.proto\x12\x15\x63\x62ws.billing.v1alpha1B\xaa\x01\n\x19\x63om.cbws.billing.v1alpha1B\x17\x42illingInfoServiceProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n0cbws/billing/v1alpha1/billing_info_service.proto\x12\x15\x63\x62ws.billing.v1alpha1\x1a(cbws/billing/v1alpha1/billing_info.proto\x1a\'cbws/iam/options/v1alpha1/options.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"T\n\x15GetBillingInfoRequest\x12;\n\x04name\x18\x01 \x01(\tB\'\xe2\x41\x01\x02\xfa\x41 \n\x1e\x62illing.cbws.cloud/BillingInfoR\x04name\"g\n\x18UpdateBillingInfoRequest\x12K\n\x0c\x62illing_info\x18\x01 \x01(\x0b\x32\".cbws.billing.v1alpha1.BillingInfoB\x04\xe2\x41\x01\x02R\x0b\x62illingInfo\"\x9b\x01\n\x19UpdateBillingInfoMetadata\x12\x41\n\x0b\x63reate_time\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12;\n\x08\x65nd_time\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\x07\x65ndTime\"q\n\x18\x44\x65leteBillingInfoRequest\x12;\n\x04name\x18\x01 \x01(\tB\'\xe2\x41\x01\x02\xfa\x41 \n\x1e\x62illing.cbws.cloud/BillingInfoR\x04name\x12\x18\n\x04\x65tag\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x04\x65tag\"\x9b\x01\n\x19\x44\x65leteBillingInfoMetadata\x12\x41\n\x0b\x63reate_time\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12;\n\x08\x65nd_time\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\x07\x65ndTime\"S\n\x19ResolveBillingInfoRequest\x12\x36\n\x04name\x18\x01 \x01(\tB\"\xe2\x41\x01\x02\xfa\x41\x1b\n\x19projects.cbws.xyz/ProjectR\x04name\"]\n\x1aResolveBillingInfoResponse\x12\'\n\x0f\x62illing_account\x18\x01 \x01(\tR\x0e\x62illingAccount\x12\x16\n\x06source\x18\x02 \x01(\tR\x06source2\x82\n\n\x12\x42illingInfoService\x12\x8c\x02\n\x0eGetBillingInfo\x12,.cbws.billing.v1alpha1.GetBillingInfoRequest\x1a\".cbws.billing.v1alpha1.BillingInfo\"\xa7\x01\xda\x41\x04name\x82\xb3\x1b\x0b\x42illingInfo\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02\x83\x01\x12,/v1alpha1/{name=organizations/*/billingInfo}Z(\x12&/v1alpha1/{name=folders/*/billingInfo}Z)\x12\'/v1alpha1/{name=projects/*/billingInfo}\x12\xaa\x03\n\x11UpdateBillingInfo\x12/.cbws.billing.v1alpha1.UpdateBillingInfoRequest\x1a\x1d.google.longrunning.Operation\"\xc4\x02\xca\x41>\n\x0b\x42illingInfo\x12/cbws.billing.v1alpha1.UpdateBillingInfoMetadata\xda\x41\x0c\x62illing_info\x82\xb3\x1b\x0b\x42illingInfo\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02\xd4\x01\x32\x39/v1alpha1/{billing_info.name=organizations/*/billingInfo}:\x0c\x62illing_infoZC23/v1alpha1/{billing_info.name=folders/*/billingInfo}:\x0c\x62illing_infoZD24/v1alpha1/{billing_info.name=projects/*/billingInfo}:\x0c\x62illing_info\x12\xaa\x02\n\x11\x44\x65leteBillingInfo\x12/.cbws.billing.v1alpha1.DeleteBillingInfoRequest\x1a\x1d.google.longrunning.Operation\"\xc4\x01\xca\x41H\n\x15google.protobuf.Empty\x12/cbws.billing.v1alpha1.DeleteBillingInfoMetadata\xda\x41\x04name\x82\xb3\x1b\x0b\x42illingInfo\x8a\xb3\x1b\x06\x64\x65lete\x82\xd3\xe4\x93\x02S*&/v1alpha1/{name=folders/*/billingInfo}Z)*\'/v1alpha1/{name=projects/*/billingInfo}\x12\xd3\x01\n\x12ResolveBillingInfo\x12\x30.cbws.billing.v1alpha1.ResolveBillingInfoRequest\x1a\x31.cbws.billing.v1alpha1.ResolveBillingInfoResponse\"X\xda\x41\x04name\x82\xb3\x1b\x0b\x42illingInfo\x8a\xb3\x1b\x07resolve\x82\xd3\xe4\x93\x02\x31\x12//v1alpha1/{name=projects/*}/billingInfo:resolve\x1a-\xca\x41\x12\x62illing.cbws.cloud\xfa\xb2\x1b\x14\n\x12\x62illing.cbws.cloudB\xaa\x01\n\x19\x63om.cbws.billing.v1alpha1B\x17\x42illingInfoServiceProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +40,48 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.billing.v1alpha1.billi
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\031com.cbws.billing.v1alpha1B\027BillingInfoServiceProtoP\001\242\002\003CBX\252\002\025Cbws.Billing.V1alpha1\312\002\025Cbws\\Billing\\V1alpha1\342\002!Cbws\\Billing\\V1alpha1\\GPBMetadata\352\002\027Cbws::Billing::V1alpha1'
+  _globals['_GETBILLINGINFOREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_GETBILLINGINFOREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A \n\036billing.cbws.cloud/BillingInfo'
+  _globals['_UPDATEBILLINGINFOREQUEST'].fields_by_name['billing_info']._loaded_options = None
+  _globals['_UPDATEBILLINGINFOREQUEST'].fields_by_name['billing_info']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEBILLINGINFOMETADATA'].fields_by_name['create_time']._loaded_options = None
+  _globals['_UPDATEBILLINGINFOMETADATA'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_UPDATEBILLINGINFOMETADATA'].fields_by_name['end_time']._loaded_options = None
+  _globals['_UPDATEBILLINGINFOMETADATA'].fields_by_name['end_time']._serialized_options = b'\342A\001\003'
+  _globals['_DELETEBILLINGINFOREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_DELETEBILLINGINFOREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A \n\036billing.cbws.cloud/BillingInfo'
+  _globals['_DELETEBILLINGINFOREQUEST'].fields_by_name['etag']._loaded_options = None
+  _globals['_DELETEBILLINGINFOREQUEST'].fields_by_name['etag']._serialized_options = b'\342A\001\001'
+  _globals['_DELETEBILLINGINFOMETADATA'].fields_by_name['create_time']._loaded_options = None
+  _globals['_DELETEBILLINGINFOMETADATA'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_DELETEBILLINGINFOMETADATA'].fields_by_name['end_time']._loaded_options = None
+  _globals['_DELETEBILLINGINFOMETADATA'].fields_by_name['end_time']._serialized_options = b'\342A\001\003'
+  _globals['_RESOLVEBILLINGINFOREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_RESOLVEBILLINGINFOREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A\033\n\031projects.cbws.xyz/Project'
+  _globals['_BILLINGINFOSERVICE']._loaded_options = None
+  _globals['_BILLINGINFOSERVICE']._serialized_options = b'\312A\022billing.cbws.cloud\372\262\033\024\n\022billing.cbws.cloud'
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['GetBillingInfo']._loaded_options = None
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['GetBillingInfo']._serialized_options = b'\332A\004name\202\263\033\013BillingInfo\212\263\033\003get\202\323\344\223\002\203\001\022,/v1alpha1/{name=organizations/*/billingInfo}Z(\022&/v1alpha1/{name=folders/*/billingInfo}Z)\022\'/v1alpha1/{name=projects/*/billingInfo}'
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['UpdateBillingInfo']._loaded_options = None
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['UpdateBillingInfo']._serialized_options = b'\312A>\n\013BillingInfo\022/cbws.billing.v1alpha1.UpdateBillingInfoMetadata\332A\014billing_info\202\263\033\013BillingInfo\212\263\033\006update\202\323\344\223\002\324\00129/v1alpha1/{billing_info.name=organizations/*/billingInfo}:\014billing_infoZC23/v1alpha1/{billing_info.name=folders/*/billingInfo}:\014billing_infoZD24/v1alpha1/{billing_info.name=projects/*/billingInfo}:\014billing_info'
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['DeleteBillingInfo']._loaded_options = None
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['DeleteBillingInfo']._serialized_options = b'\312AH\n\025google.protobuf.Empty\022/cbws.billing.v1alpha1.DeleteBillingInfoMetadata\332A\004name\202\263\033\013BillingInfo\212\263\033\006delete\202\323\344\223\002S*&/v1alpha1/{name=folders/*/billingInfo}Z)*\'/v1alpha1/{name=projects/*/billingInfo}'
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['ResolveBillingInfo']._loaded_options = None
+  _globals['_BILLINGINFOSERVICE'].methods_by_name['ResolveBillingInfo']._serialized_options = b'\332A\004name\202\263\033\013BillingInfo\212\263\033\007resolve\202\323\344\223\0021\022//v1alpha1/{name=projects/*}/billingInfo:resolve'
+  _globals['_GETBILLINGINFOREQUEST']._serialized_start=343
+  _globals['_GETBILLINGINFOREQUEST']._serialized_end=427
+  _globals['_UPDATEBILLINGINFOREQUEST']._serialized_start=429
+  _globals['_UPDATEBILLINGINFOREQUEST']._serialized_end=532
+  _globals['_UPDATEBILLINGINFOMETADATA']._serialized_start=535
+  _globals['_UPDATEBILLINGINFOMETADATA']._serialized_end=690
+  _globals['_DELETEBILLINGINFOREQUEST']._serialized_start=692
+  _globals['_DELETEBILLINGINFOREQUEST']._serialized_end=805
+  _globals['_DELETEBILLINGINFOMETADATA']._serialized_start=808
+  _globals['_DELETEBILLINGINFOMETADATA']._serialized_end=963
+  _globals['_RESOLVEBILLINGINFOREQUEST']._serialized_start=965
+  _globals['_RESOLVEBILLINGINFOREQUEST']._serialized_end=1048
+  _globals['_RESOLVEBILLINGINFORESPONSE']._serialized_start=1050
+  _globals['_RESOLVEBILLINGINFORESPONSE']._serialized_end=1143
+  _globals['_BILLINGINFOSERVICE']._serialized_start=1146
+  _globals['_BILLINGINFOSERVICE']._serialized_end=2428
 # @@protoc_insertion_point(module_scope)

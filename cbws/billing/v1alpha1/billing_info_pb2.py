@@ -22,9 +22,12 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n(cbws/billing/v1alpha1/billing_info.proto\x12\x15\x63\x62ws.billing.v1alpha1B\xa3\x01\n\x19\x63om.cbws.billing.v1alpha1B\x10\x42illingInfoProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n(cbws/billing/v1alpha1/billing_info.proto\x12\x15\x63\x62ws.billing.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc5\x03\n\x0b\x42illingInfo\x12\x18\n\x04name\x18\x01 \x01(\tB\x04\xe2\x41\x01\x03R\x04name\x12S\n\x0f\x62illing_account\x18\x02 \x01(\tB*\xe2\x41\x01\x02\xfa\x41#\n!billing.cbws.cloud/BillingAccountR\x0e\x62illingAccount\x12\x41\n\x0b\x63reate_time\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12\x41\n\x0bupdate_time\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\nupdateTime\x12\x18\n\x04\x65tag\x18\x05 \x01(\tB\x04\xe2\x41\x01\x01R\x04\x65tag:\xa6\x01\xea\x41\xa2\x01\n\x1e\x62illing.cbws.cloud/BillingInfo\x12(organizations/{organization}/billingInfo\x12\x1c\x66olders/{folder}/billingInfo\x12\x1eprojects/{project}/billingInfo*\x0b\x62illingInfo2\x0b\x62illingInfoB\xa3\x01\n\x19\x63om.cbws.billing.v1alpha1B\x10\x42illingInfoProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +35,18 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.billing.v1alpha1.billi
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\031com.cbws.billing.v1alpha1B\020BillingInfoProtoP\001\242\002\003CBX\252\002\025Cbws.Billing.V1alpha1\312\002\025Cbws\\Billing\\V1alpha1\342\002!Cbws\\Billing\\V1alpha1\\GPBMetadata\352\002\027Cbws::Billing::V1alpha1'
+  _globals['_BILLINGINFO'].fields_by_name['name']._loaded_options = None
+  _globals['_BILLINGINFO'].fields_by_name['name']._serialized_options = b'\342A\001\003'
+  _globals['_BILLINGINFO'].fields_by_name['billing_account']._loaded_options = None
+  _globals['_BILLINGINFO'].fields_by_name['billing_account']._serialized_options = b'\342A\001\002\372A#\n!billing.cbws.cloud/BillingAccount'
+  _globals['_BILLINGINFO'].fields_by_name['create_time']._loaded_options = None
+  _globals['_BILLINGINFO'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_BILLINGINFO'].fields_by_name['update_time']._loaded_options = None
+  _globals['_BILLINGINFO'].fields_by_name['update_time']._serialized_options = b'\342A\001\003'
+  _globals['_BILLINGINFO'].fields_by_name['etag']._loaded_options = None
+  _globals['_BILLINGINFO'].fields_by_name['etag']._serialized_options = b'\342A\001\001'
+  _globals['_BILLINGINFO']._loaded_options = None
+  _globals['_BILLINGINFO']._serialized_options = b'\352A\242\001\n\036billing.cbws.cloud/BillingInfo\022(organizations/{organization}/billingInfo\022\034folders/{folder}/billingInfo\022\036projects/{project}/billingInfo*\013billingInfo2\013billingInfo'
+  _globals['_BILLINGINFO']._serialized_start=161
+  _globals['_BILLINGINFO']._serialized_end=614
 # @@protoc_insertion_point(module_scope)

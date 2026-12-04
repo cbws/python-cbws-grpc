@@ -22,11 +22,9 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
-from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
-from google.type import money_pb2 as google_dot_type_dot_money__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#cbws/billing/v1alpha1/product.proto\x12\x15\x63\x62ws.billing.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x17google/type/money.proto\"\xd3\x01\n\x11PricingExpression\x12\'\n\x0cpricing_unit\x18\x01 \x01(\tB\x04\xe2\x41\x01\x02R\x0bpricingUnit\x12\x31\n\x11\x63onversion_factor\x18\x02 \x01(\x01\x42\x04\xe2\x41\x01\x02R\x10\x63onversionFactor\x12;\n\x05tiers\x18\x03 \x03(\x0b\x32\x1f.cbws.billing.v1alpha1.TierRateB\x04\xe2\x41\x01\x02R\x05tiers\x12%\n\x0bmetric_unit\x18\x04 \x01(\tB\x04\xe2\x41\x01\x03R\nmetricUnit\"l\n\x08TierRate\x12\'\n\x0cstart_amount\x18\x01 \x01(\x01\x42\x04\xe2\x41\x01\x01R\x0bstartAmount\x12\x37\n\nunit_price\x18\x02 \x01(\x0b\x32\x12.google.type.MoneyB\x04\xe2\x41\x01\x02R\tunitPriceB\x9f\x01\n\x19\x63om.cbws.billing.v1alpha1B\x0cProductProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#cbws/billing/v1alpha1/product.proto\x12\x15\x63\x62ws.billing.v1alpha1B\x9f\x01\n\x19\x63om.cbws.billing.v1alpha1B\x0cProductProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,20 +32,4 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.billing.v1alpha1.produ
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\031com.cbws.billing.v1alpha1B\014ProductProtoP\001\242\002\003CBX\252\002\025Cbws.Billing.V1alpha1\312\002\025Cbws\\Billing\\V1alpha1\342\002!Cbws\\Billing\\V1alpha1\\GPBMetadata\352\002\027Cbws::Billing::V1alpha1'
-  _globals['_PRICINGEXPRESSION'].fields_by_name['pricing_unit']._loaded_options = None
-  _globals['_PRICINGEXPRESSION'].fields_by_name['pricing_unit']._serialized_options = b'\342A\001\002'
-  _globals['_PRICINGEXPRESSION'].fields_by_name['conversion_factor']._loaded_options = None
-  _globals['_PRICINGEXPRESSION'].fields_by_name['conversion_factor']._serialized_options = b'\342A\001\002'
-  _globals['_PRICINGEXPRESSION'].fields_by_name['tiers']._loaded_options = None
-  _globals['_PRICINGEXPRESSION'].fields_by_name['tiers']._serialized_options = b'\342A\001\002'
-  _globals['_PRICINGEXPRESSION'].fields_by_name['metric_unit']._loaded_options = None
-  _globals['_PRICINGEXPRESSION'].fields_by_name['metric_unit']._serialized_options = b'\342A\001\003'
-  _globals['_TIERRATE'].fields_by_name['start_amount']._loaded_options = None
-  _globals['_TIERRATE'].fields_by_name['start_amount']._serialized_options = b'\342A\001\001'
-  _globals['_TIERRATE'].fields_by_name['unit_price']._loaded_options = None
-  _globals['_TIERRATE'].fields_by_name['unit_price']._serialized_options = b'\342A\001\002'
-  _globals['_PRICINGEXPRESSION']._serialized_start=121
-  _globals['_PRICINGEXPRESSION']._serialized_end=332
-  _globals['_TIERRATE']._serialized_start=334
-  _globals['_TIERRATE']._serialized_end=442
 # @@protoc_insertion_point(module_scope)

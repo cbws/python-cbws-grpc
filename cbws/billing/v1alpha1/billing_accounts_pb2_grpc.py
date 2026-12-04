@@ -2,3 +2,262 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from cbws.billing.v1alpha1 import billing_account_pb2 as cbws_dot_billing_dot_v1alpha1_dot_billing__account__pb2
+from cbws.billing.v1alpha1 import billing_accounts_pb2 as cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2
+from google.longrunning import operations_pb2 as google_dot_longrunning_dot_operations__pb2
+
+
+class BillingAccountsServiceStub(object):
+    """Manages billing accounts: the commercial unit usage is rated against. See
+    [BillingAccount][cbws.billing.v1alpha1.BillingAccount].
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.ListBillingAccounts = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingAccountsService/ListBillingAccounts',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.ListBillingAccountsRequest.SerializeToString,
+                response_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.ListBillingAccountsResponse.FromString,
+                _registered_method=True)
+        self.GetBillingAccount = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingAccountsService/GetBillingAccount',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.GetBillingAccountRequest.SerializeToString,
+                response_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__account__pb2.BillingAccount.FromString,
+                _registered_method=True)
+        self.CreateBillingAccount = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingAccountsService/CreateBillingAccount',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.CreateBillingAccountRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+        self.UpdateBillingAccount = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingAccountsService/UpdateBillingAccount',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.UpdateBillingAccountRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+        self.DeleteBillingAccount = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingAccountsService/DeleteBillingAccount',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.DeleteBillingAccountRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+
+
+class BillingAccountsServiceServicer(object):
+    """Manages billing accounts: the commercial unit usage is rated against. See
+    [BillingAccount][cbws.billing.v1alpha1.BillingAccount].
+    """
+
+    def ListBillingAccounts(self, request, context):
+        """Lists the billing accounts of an organization.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetBillingAccount(self, request, context):
+        """Gets a billing account.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateBillingAccount(self, request, context):
+        """Creates a billing account.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateBillingAccount(self, request, context):
+        """Changes the display name of a billing account. The display name is the only field that can
+        be changed.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeleteBillingAccount(self, request, context):
+        """Deletes a billing account.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_BillingAccountsServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'ListBillingAccounts': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListBillingAccounts,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.ListBillingAccountsRequest.FromString,
+                    response_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.ListBillingAccountsResponse.SerializeToString,
+            ),
+            'GetBillingAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetBillingAccount,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.GetBillingAccountRequest.FromString,
+                    response_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__account__pb2.BillingAccount.SerializeToString,
+            ),
+            'CreateBillingAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateBillingAccount,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.CreateBillingAccountRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'UpdateBillingAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateBillingAccount,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.UpdateBillingAccountRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'DeleteBillingAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeleteBillingAccount,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.DeleteBillingAccountRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'cbws.billing.v1alpha1.BillingAccountsService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('cbws.billing.v1alpha1.BillingAccountsService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class BillingAccountsService(object):
+    """Manages billing accounts: the commercial unit usage is rated against. See
+    [BillingAccount][cbws.billing.v1alpha1.BillingAccount].
+    """
+
+    @staticmethod
+    def ListBillingAccounts(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingAccountsService/ListBillingAccounts',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.ListBillingAccountsRequest.SerializeToString,
+            cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.ListBillingAccountsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetBillingAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingAccountsService/GetBillingAccount',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.GetBillingAccountRequest.SerializeToString,
+            cbws_dot_billing_dot_v1alpha1_dot_billing__account__pb2.BillingAccount.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateBillingAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingAccountsService/CreateBillingAccount',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.CreateBillingAccountRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateBillingAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingAccountsService/UpdateBillingAccount',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.UpdateBillingAccountRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeleteBillingAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingAccountsService/DeleteBillingAccount',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__accounts__pb2.DeleteBillingAccountRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

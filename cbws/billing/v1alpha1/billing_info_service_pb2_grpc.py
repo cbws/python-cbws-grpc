@@ -2,3 +2,233 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from cbws.billing.v1alpha1 import billing_info_pb2 as cbws_dot_billing_dot_v1alpha1_dot_billing__info__pb2
+from cbws.billing.v1alpha1 import billing_info_service_pb2 as cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2
+from google.longrunning import operations_pb2 as google_dot_longrunning_dot_operations__pb2
+
+
+class BillingInfoServiceStub(object):
+    """Manages which billing account an organization, folder, or project is explicitly billed
+    against, and resolves what a project is actually billed against once inheritance from its
+    folders and organization is taken into account. See
+    [BillingInfo][cbws.billing.v1alpha1.BillingInfo].
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.GetBillingInfo = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingInfoService/GetBillingInfo',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.GetBillingInfoRequest.SerializeToString,
+                response_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__pb2.BillingInfo.FromString,
+                _registered_method=True)
+        self.UpdateBillingInfo = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingInfoService/UpdateBillingInfo',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.UpdateBillingInfoRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+        self.DeleteBillingInfo = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingInfoService/DeleteBillingInfo',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.DeleteBillingInfoRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
+        self.ResolveBillingInfo = channel.unary_unary(
+                '/cbws.billing.v1alpha1.BillingInfoService/ResolveBillingInfo',
+                request_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.ResolveBillingInfoRequest.SerializeToString,
+                response_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.ResolveBillingInfoResponse.FromString,
+                _registered_method=True)
+
+
+class BillingInfoServiceServicer(object):
+    """Manages which billing account an organization, folder, or project is explicitly billed
+    against, and resolves what a project is actually billed against once inheritance from its
+    folders and organization is taken into account. See
+    [BillingInfo][cbws.billing.v1alpha1.BillingInfo].
+    """
+
+    def GetBillingInfo(self, request, context):
+        """Gets the billing info explicitly set on an organization, folder, or project. Returns
+        NOT_FOUND for a folder or project with none set - call
+        [ResolveBillingInfo][cbws.billing.v1alpha1.BillingInfoService.ResolveBillingInfo] for what a
+        project is actually billed against once inheritance is taken into account.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateBillingInfo(self, request, context):
+        """Sets the billing account an organization, folder, or project is explicitly billed against,
+        creating the billing info if none was set yet. An organization's billing info can be
+        replaced but never removed - see
+        [DeleteBillingInfo][cbws.billing.v1alpha1.BillingInfoService.DeleteBillingInfo].
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeleteBillingInfo(self, request, context):
+        """Removes the billing info explicitly set on a folder or project, so it goes back to resolving
+        from its parent. Refused with FAILED_PRECONDITION for an organization, which must always
+        resolve to an explicit billing account.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ResolveBillingInfo(self, request, context):
+        """Resolves what a project is actually billed against: its own billing info if it has one,
+        otherwise the nearest explicit billing info on an ancestor folder, otherwise its
+        organization's.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_BillingInfoServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'GetBillingInfo': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetBillingInfo,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.GetBillingInfoRequest.FromString,
+                    response_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__pb2.BillingInfo.SerializeToString,
+            ),
+            'UpdateBillingInfo': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateBillingInfo,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.UpdateBillingInfoRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'DeleteBillingInfo': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeleteBillingInfo,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.DeleteBillingInfoRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'ResolveBillingInfo': grpc.unary_unary_rpc_method_handler(
+                    servicer.ResolveBillingInfo,
+                    request_deserializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.ResolveBillingInfoRequest.FromString,
+                    response_serializer=cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.ResolveBillingInfoResponse.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'cbws.billing.v1alpha1.BillingInfoService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('cbws.billing.v1alpha1.BillingInfoService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class BillingInfoService(object):
+    """Manages which billing account an organization, folder, or project is explicitly billed
+    against, and resolves what a project is actually billed against once inheritance from its
+    folders and organization is taken into account. See
+    [BillingInfo][cbws.billing.v1alpha1.BillingInfo].
+    """
+
+    @staticmethod
+    def GetBillingInfo(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingInfoService/GetBillingInfo',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.GetBillingInfoRequest.SerializeToString,
+            cbws_dot_billing_dot_v1alpha1_dot_billing__info__pb2.BillingInfo.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateBillingInfo(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingInfoService/UpdateBillingInfo',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.UpdateBillingInfoRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeleteBillingInfo(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingInfoService/DeleteBillingInfo',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.DeleteBillingInfoRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ResolveBillingInfo(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.billing.v1alpha1.BillingInfoService/ResolveBillingInfo',
+            cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.ResolveBillingInfoRequest.SerializeToString,
+            cbws_dot_billing_dot_v1alpha1_dot_billing__info__service__pb2.ResolveBillingInfoResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

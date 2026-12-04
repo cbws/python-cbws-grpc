@@ -22,9 +22,18 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from cbws.billing.v1alpha1 import billing_account_pb2 as cbws_dot_billing_dot_v1alpha1_dot_billing__account__pb2
+from cbws.iam.options.v1alpha1 import options_pb2 as cbws_dot_iam_dot_options_dot_v1alpha1_dot_options__pb2
+from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
+from google.api import client_pb2 as google_dot_api_dot_client__pb2
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
+from google.longrunning import operations_pb2 as google_dot_longrunning_dot_operations__pb2
+from google.protobuf import field_mask_pb2 as google_dot_protobuf_dot_field__mask__pb2
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n,cbws/billing/v1alpha1/billing_accounts.proto\x12\x15\x63\x62ws.billing.v1alpha1B\xa7\x01\n\x19\x63om.cbws.billing.v1alpha1B\x14\x42illingAccountsProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n,cbws/billing/v1alpha1/billing_accounts.proto\x12\x15\x63\x62ws.billing.v1alpha1\x1a+cbws/billing/v1alpha1/billing_account.proto\x1a\'cbws/iam/options/v1alpha1/options.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa8\x01\n\x1aListBillingAccountsRequest\x12\x42\n\x06parent\x18\x01 \x01(\tB*\xe2\x41\x01\x02\xfa\x41#\x12!billing.cbws.cloud/BillingAccountR\x06parent\x12!\n\tpage_size\x18\x02 \x01(\x05\x42\x04\xe2\x41\x01\x01R\x08pageSize\x12#\n\npage_token\x18\x03 \x01(\tB\x04\xe2\x41\x01\x01R\tpageToken\"\x97\x01\n\x1bListBillingAccountsResponse\x12P\n\x10\x62illing_accounts\x18\x01 \x03(\x0b\x32%.cbws.billing.v1alpha1.BillingAccountR\x0f\x62illingAccounts\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"Z\n\x18GetBillingAccountRequest\x12>\n\x04name\x18\x01 \x01(\tB*\xe2\x41\x01\x02\xfa\x41#\n!billing.cbws.cloud/BillingAccountR\x04name\"\xb7\x01\n\x1b\x43reateBillingAccountRequest\x12\x42\n\x06parent\x18\x01 \x01(\tB*\xe2\x41\x01\x02\xfa\x41#\x12!billing.cbws.cloud/BillingAccountR\x06parent\x12T\n\x0f\x62illing_account\x18\x02 \x01(\x0b\x32%.cbws.billing.v1alpha1.BillingAccountB\x04\xe2\x41\x01\x02R\x0e\x62illingAccount\"\x9e\x01\n\x1c\x43reateBillingAccountMetadata\x12\x41\n\x0b\x63reate_time\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12;\n\x08\x65nd_time\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\x07\x65ndTime\"\xb6\x01\n\x1bUpdateBillingAccountRequest\x12T\n\x0f\x62illing_account\x18\x01 \x01(\x0b\x32%.cbws.billing.v1alpha1.BillingAccountB\x04\xe2\x41\x01\x02R\x0e\x62illingAccount\x12\x41\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x04\xe2\x41\x01\x01R\nupdateMask\"\x9e\x01\n\x1cUpdateBillingAccountMetadata\x12\x41\n\x0b\x63reate_time\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12;\n\x08\x65nd_time\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\x07\x65ndTime\"w\n\x1b\x44\x65leteBillingAccountRequest\x12>\n\x04name\x18\x01 \x01(\tB*\xe2\x41\x01\x02\xfa\x41#\n!billing.cbws.cloud/BillingAccountR\x04name\x12\x18\n\x04\x65tag\x18\x02 \x01(\tB\x04\xe2\x41\x01\x01R\x04\x65tag\"\x9e\x01\n\x1c\x44\x65leteBillingAccountMetadata\x12\x41\n\x0b\x63reate_time\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\ncreateTime\x12;\n\x08\x65nd_time\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\x07\x65ndTime2\x8a\x0b\n\x16\x42illingAccountsService\x12\xdb\x01\n\x13ListBillingAccounts\x12\x31.cbws.billing.v1alpha1.ListBillingAccountsRequest\x1a\x32.cbws.billing.v1alpha1.ListBillingAccountsResponse\"]\xda\x41\x06parent\x82\xb3\x1b\x0e\x42illingAccount\x8a\xb3\x1b\x04list\x82\xd3\xe4\x93\x02\x34\x12\x32/v1alpha1/{parent=organizations/*}/billingAccounts\x12\xc7\x01\n\x11GetBillingAccount\x12/.cbws.billing.v1alpha1.GetBillingAccountRequest\x1a%.cbws.billing.v1alpha1.BillingAccount\"Z\xda\x41\x04name\x82\xb3\x1b\x0e\x42illingAccount\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02\x34\x12\x32/v1alpha1/{name=organizations/*/billingAccounts/*}\x12\xb3\x02\n\x14\x43reateBillingAccount\x12\x32.cbws.billing.v1alpha1.CreateBillingAccountRequest\x1a\x1d.google.longrunning.Operation\"\xc7\x01\xca\x41\x44\n\x0e\x42illingAccount\x12\x32\x63\x62ws.billing.v1alpha1.CreateBillingAccountMetadata\xda\x41\x16parent,billing_account\x82\xb3\x1b\x0e\x42illingAccount\x8a\xb3\x1b\x06\x63reate\x82\xd3\xe4\x93\x02\x45\"2/v1alpha1/{parent=organizations/*}/billingAccounts:\x0f\x62illing_account\x12\xc8\x02\n\x14UpdateBillingAccount\x12\x32.cbws.billing.v1alpha1.UpdateBillingAccountRequest\x1a\x1d.google.longrunning.Operation\"\xdc\x01\xca\x41\x44\n\x0e\x42illingAccount\x12\x32\x63\x62ws.billing.v1alpha1.UpdateBillingAccountMetadata\xda\x41\x1b\x62illing_account,update_mask\x82\xb3\x1b\x0e\x42illingAccount\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02U2B/v1alpha1/{billing_account.name=organizations/*/billingAccounts/*}:\x0f\x62illing_account\x12\x97\x02\n\x14\x44\x65leteBillingAccount\x12\x32.cbws.billing.v1alpha1.DeleteBillingAccountRequest\x1a\x1d.google.longrunning.Operation\"\xab\x01\xca\x41K\n\x15google.protobuf.Empty\x12\x32\x63\x62ws.billing.v1alpha1.DeleteBillingAccountMetadata\xda\x41\x04name\x82\xb3\x1b\x0e\x42illingAccount\x8a\xb3\x1b\x06\x64\x65lete\x82\xd3\xe4\x93\x02\x34*2/v1alpha1/{name=organizations/*/billingAccounts/*}\x1a-\xca\x41\x12\x62illing.cbws.cloud\xfa\xb2\x1b\x14\n\x12\x62illing.cbws.cloudB\xa7\x01\n\x19\x63om.cbws.billing.v1alpha1B\x14\x42illingAccountsProtoP\x01\xa2\x02\x03\x43\x42X\xaa\x02\x15\x43\x62ws.Billing.V1alpha1\xca\x02\x15\x43\x62ws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17\x43\x62ws::Billing::V1alpha1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,4 +41,68 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cbws.billing.v1alpha1.billi
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\031com.cbws.billing.v1alpha1B\024BillingAccountsProtoP\001\242\002\003CBX\252\002\025Cbws.Billing.V1alpha1\312\002\025Cbws\\Billing\\V1alpha1\342\002!Cbws\\Billing\\V1alpha1\\GPBMetadata\352\002\027Cbws::Billing::V1alpha1'
+  _globals['_LISTBILLINGACCOUNTSREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_LISTBILLINGACCOUNTSREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002\372A#\022!billing.cbws.cloud/BillingAccount'
+  _globals['_LISTBILLINGACCOUNTSREQUEST'].fields_by_name['page_size']._loaded_options = None
+  _globals['_LISTBILLINGACCOUNTSREQUEST'].fields_by_name['page_size']._serialized_options = b'\342A\001\001'
+  _globals['_LISTBILLINGACCOUNTSREQUEST'].fields_by_name['page_token']._loaded_options = None
+  _globals['_LISTBILLINGACCOUNTSREQUEST'].fields_by_name['page_token']._serialized_options = b'\342A\001\001'
+  _globals['_GETBILLINGACCOUNTREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_GETBILLINGACCOUNTREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A#\n!billing.cbws.cloud/BillingAccount'
+  _globals['_CREATEBILLINGACCOUNTREQUEST'].fields_by_name['parent']._loaded_options = None
+  _globals['_CREATEBILLINGACCOUNTREQUEST'].fields_by_name['parent']._serialized_options = b'\342A\001\002\372A#\022!billing.cbws.cloud/BillingAccount'
+  _globals['_CREATEBILLINGACCOUNTREQUEST'].fields_by_name['billing_account']._loaded_options = None
+  _globals['_CREATEBILLINGACCOUNTREQUEST'].fields_by_name['billing_account']._serialized_options = b'\342A\001\002'
+  _globals['_CREATEBILLINGACCOUNTMETADATA'].fields_by_name['create_time']._loaded_options = None
+  _globals['_CREATEBILLINGACCOUNTMETADATA'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_CREATEBILLINGACCOUNTMETADATA'].fields_by_name['end_time']._loaded_options = None
+  _globals['_CREATEBILLINGACCOUNTMETADATA'].fields_by_name['end_time']._serialized_options = b'\342A\001\003'
+  _globals['_UPDATEBILLINGACCOUNTREQUEST'].fields_by_name['billing_account']._loaded_options = None
+  _globals['_UPDATEBILLINGACCOUNTREQUEST'].fields_by_name['billing_account']._serialized_options = b'\342A\001\002'
+  _globals['_UPDATEBILLINGACCOUNTREQUEST'].fields_by_name['update_mask']._loaded_options = None
+  _globals['_UPDATEBILLINGACCOUNTREQUEST'].fields_by_name['update_mask']._serialized_options = b'\342A\001\001'
+  _globals['_UPDATEBILLINGACCOUNTMETADATA'].fields_by_name['create_time']._loaded_options = None
+  _globals['_UPDATEBILLINGACCOUNTMETADATA'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_UPDATEBILLINGACCOUNTMETADATA'].fields_by_name['end_time']._loaded_options = None
+  _globals['_UPDATEBILLINGACCOUNTMETADATA'].fields_by_name['end_time']._serialized_options = b'\342A\001\003'
+  _globals['_DELETEBILLINGACCOUNTREQUEST'].fields_by_name['name']._loaded_options = None
+  _globals['_DELETEBILLINGACCOUNTREQUEST'].fields_by_name['name']._serialized_options = b'\342A\001\002\372A#\n!billing.cbws.cloud/BillingAccount'
+  _globals['_DELETEBILLINGACCOUNTREQUEST'].fields_by_name['etag']._loaded_options = None
+  _globals['_DELETEBILLINGACCOUNTREQUEST'].fields_by_name['etag']._serialized_options = b'\342A\001\001'
+  _globals['_DELETEBILLINGACCOUNTMETADATA'].fields_by_name['create_time']._loaded_options = None
+  _globals['_DELETEBILLINGACCOUNTMETADATA'].fields_by_name['create_time']._serialized_options = b'\342A\001\003'
+  _globals['_DELETEBILLINGACCOUNTMETADATA'].fields_by_name['end_time']._loaded_options = None
+  _globals['_DELETEBILLINGACCOUNTMETADATA'].fields_by_name['end_time']._serialized_options = b'\342A\001\003'
+  _globals['_BILLINGACCOUNTSSERVICE']._loaded_options = None
+  _globals['_BILLINGACCOUNTSSERVICE']._serialized_options = b'\312A\022billing.cbws.cloud\372\262\033\024\n\022billing.cbws.cloud'
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['ListBillingAccounts']._loaded_options = None
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['ListBillingAccounts']._serialized_options = b'\332A\006parent\202\263\033\016BillingAccount\212\263\033\004list\202\323\344\223\0024\0222/v1alpha1/{parent=organizations/*}/billingAccounts'
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['GetBillingAccount']._loaded_options = None
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['GetBillingAccount']._serialized_options = b'\332A\004name\202\263\033\016BillingAccount\212\263\033\003get\202\323\344\223\0024\0222/v1alpha1/{name=organizations/*/billingAccounts/*}'
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['CreateBillingAccount']._loaded_options = None
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['CreateBillingAccount']._serialized_options = b'\312AD\n\016BillingAccount\0222cbws.billing.v1alpha1.CreateBillingAccountMetadata\332A\026parent,billing_account\202\263\033\016BillingAccount\212\263\033\006create\202\323\344\223\002E\"2/v1alpha1/{parent=organizations/*}/billingAccounts:\017billing_account'
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['UpdateBillingAccount']._loaded_options = None
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['UpdateBillingAccount']._serialized_options = b'\312AD\n\016BillingAccount\0222cbws.billing.v1alpha1.UpdateBillingAccountMetadata\332A\033billing_account,update_mask\202\263\033\016BillingAccount\212\263\033\006update\202\323\344\223\002U2B/v1alpha1/{billing_account.name=organizations/*/billingAccounts/*}:\017billing_account'
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['DeleteBillingAccount']._loaded_options = None
+  _globals['_BILLINGACCOUNTSSERVICE'].methods_by_name['DeleteBillingAccount']._serialized_options = b'\312AK\n\025google.protobuf.Empty\0222cbws.billing.v1alpha1.DeleteBillingAccountMetadata\332A\004name\202\263\033\016BillingAccount\212\263\033\006delete\202\323\344\223\0024*2/v1alpha1/{name=organizations/*/billingAccounts/*}'
+  _globals['_LISTBILLINGACCOUNTSREQUEST']._serialized_start=377
+  _globals['_LISTBILLINGACCOUNTSREQUEST']._serialized_end=545
+  _globals['_LISTBILLINGACCOUNTSRESPONSE']._serialized_start=548
+  _globals['_LISTBILLINGACCOUNTSRESPONSE']._serialized_end=699
+  _globals['_GETBILLINGACCOUNTREQUEST']._serialized_start=701
+  _globals['_GETBILLINGACCOUNTREQUEST']._serialized_end=791
+  _globals['_CREATEBILLINGACCOUNTREQUEST']._serialized_start=794
+  _globals['_CREATEBILLINGACCOUNTREQUEST']._serialized_end=977
+  _globals['_CREATEBILLINGACCOUNTMETADATA']._serialized_start=980
+  _globals['_CREATEBILLINGACCOUNTMETADATA']._serialized_end=1138
+  _globals['_UPDATEBILLINGACCOUNTREQUEST']._serialized_start=1141
+  _globals['_UPDATEBILLINGACCOUNTREQUEST']._serialized_end=1323
+  _globals['_UPDATEBILLINGACCOUNTMETADATA']._serialized_start=1326
+  _globals['_UPDATEBILLINGACCOUNTMETADATA']._serialized_end=1484
+  _globals['_DELETEBILLINGACCOUNTREQUEST']._serialized_start=1486
+  _globals['_DELETEBILLINGACCOUNTREQUEST']._serialized_end=1605
+  _globals['_DELETEBILLINGACCOUNTMETADATA']._serialized_start=1608
+  _globals['_DELETEBILLINGACCOUNTMETADATA']._serialized_end=1766
+  _globals['_BILLINGACCOUNTSSERVICE']._serialized_start=1769
+  _globals['_BILLINGACCOUNTSSERVICE']._serialized_end=3187
 # @@protoc_insertion_point(module_scope)
