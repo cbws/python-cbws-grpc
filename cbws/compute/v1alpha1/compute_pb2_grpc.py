@@ -65,6 +65,11 @@ class ComputeServiceStub(object):
                 request_serializer=cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.ResizeMachineRequest.SerializeToString,
                 response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
                 _registered_method=True)
+        self.UpdateMachine = channel.unary_unary(
+                '/cbws.compute.v1alpha1.ComputeService/UpdateMachine',
+                request_serializer=cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.UpdateMachineRequest.SerializeToString,
+                response_deserializer=google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+                _registered_method=True)
         self.DeleteMachine = channel.unary_unary(
                 '/cbws.compute.v1alpha1.ComputeService/DeleteMachine',
                 request_serializer=cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.DeleteMachineRequest.SerializeToString,
@@ -184,6 +189,16 @@ class ComputeServiceServicer(object):
     def ResizeMachine(self, request, context):
         """Changes a machine to another machine type in the same zone. The machine
         is turned off and on again.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateMachine(self, request, context):
+        """Changes the fields of a machine that the update mask names. Only
+        `service_account` can be changed, and only while the machine is stopped.
+        The operation is finished when it is returned, and its response is the
+        updated machine.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -314,6 +329,11 @@ def add_ComputeServiceServicer_to_server(servicer, server):
             'ResizeMachine': grpc.unary_unary_rpc_method_handler(
                     servicer.ResizeMachine,
                     request_deserializer=cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.ResizeMachineRequest.FromString,
+                    response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
+            ),
+            'UpdateMachine': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateMachine,
+                    request_deserializer=cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.UpdateMachineRequest.FromString,
                     response_serializer=google_dot_longrunning_dot_operations__pb2.Operation.SerializeToString,
             ),
             'DeleteMachine': grpc.unary_unary_rpc_method_handler(
@@ -611,6 +631,33 @@ class ComputeService(object):
             target,
             '/cbws.compute.v1alpha1.ComputeService/ResizeMachine',
             cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.ResizeMachineRequest.SerializeToString,
+            google_dot_longrunning_dot_operations__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateMachine(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cbws.compute.v1alpha1.ComputeService/UpdateMachine',
+            cbws_dot_compute_dot_v1alpha1_dot_compute__pb2.UpdateMachineRequest.SerializeToString,
             google_dot_longrunning_dot_operations__pb2.Operation.FromString,
             options,
             channel_credentials,

@@ -207,6 +207,22 @@ class ResizeMachineMetadata(_message.Message):
     end_time: _timestamp_pb2.Timestamp
     def __init__(self, machine: _Optional[str] = ..., machine_uid: _Optional[str] = ..., previous_type: _Optional[str] = ..., type: _Optional[str] = ..., create_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., end_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
+class UpdateMachineRequest(_message.Message):
+    __slots__ = ("machine", "update_mask")
+    MACHINE_FIELD_NUMBER: _ClassVar[int]
+    UPDATE_MASK_FIELD_NUMBER: _ClassVar[int]
+    machine: _machine_pb2.Machine
+    update_mask: _field_mask_pb2.FieldMask
+    def __init__(self, machine: _Optional[_Union[_machine_pb2.Machine, _Mapping]] = ..., update_mask: _Optional[_Union[_field_mask_pb2.FieldMask, _Mapping]] = ...) -> None: ...
+
+class UpdateMachineMetadata(_message.Message):
+    __slots__ = ("create_time", "end_time")
+    CREATE_TIME_FIELD_NUMBER: _ClassVar[int]
+    END_TIME_FIELD_NUMBER: _ClassVar[int]
+    create_time: _timestamp_pb2.Timestamp
+    end_time: _timestamp_pb2.Timestamp
+    def __init__(self, create_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., end_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
 class DeleteMachineRequest(_message.Message):
     __slots__ = ("name",)
     NAME_FIELD_NUMBER: _ClassVar[int]
